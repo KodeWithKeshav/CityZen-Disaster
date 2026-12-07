@@ -224,6 +224,46 @@ describe('estimateGeometry (end-to-end synthetic case)', () => {
 
     expect(result.confidence).toBeGreaterThan(0.9);
     expect(result.qualityFlags).not.toContain('unexpected_depth_sign');
+
+    // The circle was centered straight ahead (groundX=0) at CENTER_Z=2.0m,
+    // so its ground-offset centroid should recover that position.
+    expect(result.groundOffsetRightM).toBeCloseTo(0, 1);
+    expect(result.groundOffsetForwardM).toBeCloseTo(CENTER_Z, 1);
+  });
+
+  test('recovers a non-zero lateral ground offset for an off-center pothole', () => {
+    const RADIUS_M = 0.2;
+    const CENTER_X = 0.6; // 0.6m to the camera's right
+    const CENTER_Z = 1.8;
+    const N = cfg.RIM_RESAMPLE_POINT_COUNT;
+
+    const rimPointsPx = [];
+    for (let i = 0; i < N; i++) {
+      const angle = (2 * Math.PI * i) / N;
+      const wx = CENTER_X + RADIUS_M * Math.cos(angle);
+      const wz = CENTER_Z + RADIUS_M * Math.sin(angle);
+      rimPointsPx.push(worldGroundPointToPixel(wx, wz, H, TILT));
+    }
+
+    const instance = {
+      rim_points_px: rimPointsPx,
+      rim_depth_samples: [],
+      ring_sample_count: 200,
+      centroid_px: worldGroundPointToPixel(CENTER_X, CENTER_Z, H, TILT),
+      image_width: IMAGE_W,
+      image_height: IMAGE_H,
+    };
+    const camera = {
+      CAMERA_HEIGHT_M: H,
+      CAMERA_TILT_DEG: TILT,
+      HORIZONTAL_FOV_DEG: cfg.HORIZONTAL_FOV_DEG,
+      VERTICAL_FOV_DEG: cfg.VERTICAL_FOV_DEG,
+      tiltSource: 'device_imu',
+    };
+
+    const result = estimateGeometry(instance, camera, cfg);
+    expect(result.groundOffsetRightM).toBeCloseTo(CENTER_X, 1);
+    expect(result.groundOffsetForwardM).toBeCloseTo(CENTER_Z, 1);
   });
 
   test('flags an implausible depth instead of silently reporting it', () => {

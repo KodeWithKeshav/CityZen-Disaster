@@ -115,6 +115,23 @@ function computeAreaCm2(groundPoints) {
 }
 
 /**
+ * The pothole's own position on the ground, relative to the phone at
+ * capture time: mean of the projected rim points, in the same camera-
+ * relative (right, forward) meters as groundX/groundZ. This is the "ground
+ * offset from the phone" services/geoProjection.js rotates by the device's
+ * compass heading to get a world-frame offset, so the duplicate matcher can
+ * compare the pothole's own estimated position instead of just the phone's
+ * GPS fix (see duplicateComplaintService.js).
+ */
+function computeGroundCentroid(groundPoints) {
+  const n = groundPoints.length;
+  if (n === 0) return null;
+  const rightM = groundPoints.reduce((s, p) => s + p.groundX, 0) / n;
+  const forwardM = groundPoints.reduce((s, p) => s + p.groundZ, 0) / n;
+  return { rightM, forwardM };
+}
+
+/**
  * Oriented width/length (cm) via PCA: the major/minor axes of the point
  * cloud's covariance ellipse, with the point set's extent projected onto
  * each. Labeled "oriented-extent estimate" rather than true width/length of
@@ -275,6 +292,8 @@ function estimateGeometry(instance, camera, cfg) {
       lengthCm: 0,
       areaCm2: 0,
       depthCm: 0,
+      groundOffsetRightM: null,
+      groundOffsetForwardM: null,
       confidence: 0,
       qualityFlags: ['invalid_image_dimensions'],
       assumptions: {
@@ -311,11 +330,15 @@ function estimateGeometry(instance, camera, cfg) {
   const droppedPointRatio = validRimInputCount > 0 ? droppedCount / validRimInputCount : 1;
 
   let areaCm2 = 0, widthCm = 0, lengthCm = 0;
+  let groundOffsetRightM = null, groundOffsetForwardM = null;
   if (rimPointCount >= 3) {
     areaCm2 = computeAreaCm2(groundPoints);
     const wl = computeWidthLengthCm(groundPoints);
     widthCm = wl.widthCm;
     lengthCm = wl.lengthCm;
+    const centroid = computeGroundCentroid(groundPoints);
+    groundOffsetRightM = centroid.rightM;
+    groundOffsetForwardM = centroid.forwardM;
   } else {
     qualityFlags.push('insufficient_rim_points_for_footprint');
   }
@@ -398,6 +421,8 @@ function estimateGeometry(instance, camera, cfg) {
     lengthCm: round1(lengthCm),
     areaCm2: round1(areaCm2),
     depthCm: round1(depthCm),
+    groundOffsetRightM: groundOffsetRightM === null ? null : Math.round(groundOffsetRightM * 1000) / 1000,
+    groundOffsetForwardM: groundOffsetForwardM === null ? null : Math.round(groundOffsetForwardM * 1000) / 1000,
     confidence: Math.round(confidence * 100) / 100,
     qualityFlags: [...qualityFlags, ...confidenceFlags],
     assumptions: {
@@ -425,6 +450,7 @@ module.exports = {
   intersectGround,
   computeAreaCm2,
   computeWidthLengthCm,
+  computeGroundCentroid,
   fitLinearRegression,
   computeConfidence,
   estimateGeometry,

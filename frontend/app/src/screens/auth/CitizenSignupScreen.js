@@ -134,7 +134,7 @@ const CitizenSignupScreen = ({ navigation }) => {
         {/* Header */}
         <View style={styles.header}>
           <Text style={styles.title}>{t('citizenSignup.createAccount', 'Create Account')}</Text>
-          <Text style={styles.subtitle}>{t('citizenSignup.leftDesc', 'Register as a citizen to start reporting civic issues')}</Text>
+          <Text style={styles.subtitle}>{t('citizenSignup.leftDesc', 'Create your account to report disaster damage, track verification status, and help responders prioritise aid.')}</Text>
         </View>
 
         {/* Form fields */}

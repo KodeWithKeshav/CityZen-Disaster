@@ -31,25 +31,30 @@ import CitizenSignupScreen from './src/screens/auth/CitizenSignupScreen';
 import AdminSignupScreen from './src/screens/auth/AdminSignupScreen';
 import LoginScreen from './src/screens/auth/LoginScreen';
 import SignupScreen from './src/screens/auth/SignupScreen';
-import CitizenDashboard from './src/screens/citizen/CitizenDashboard';
-import AdminDashboard from './src/screens/admin/AdminDashboard';
-import EnhancedAdminDashboard from './src/screens/admin/EnhancedAdminDashboard';
-import ModernAdminDashboard from './src/screens/admin/ModernAdminDashboard';
-import PriorityQueue from './src/screens/admin/PriorityQueue';
 import CitizenManagement from './src/screens/admin/CitizenManagement';
 import CitizenDetails from './src/screens/admin/CitizenDetails';
-import AdminComplaintDetails from './src/screens/admin/AdminComplaintDetails';
-import AdminComplaintMapScreen from './src/screens/admin/AdminComplaintMapScreen';
-import MultiStepSubmitComplaintScreen from './src/screens/complaint/MultiStepSubmitComplaintScreen';
-import ComplaintMapScreen from './src/screens/citizen/ComplaintMapScreen';
-import ComplaintDetailScreen from './src/screens/citizen/ComplaintDetailScreen';
-import ComplaintFeedScreen from './src/screens/citizen/ComplaintFeedScreen';
-import InstagramStyleFeedScreen from './src/screens/citizen/InstagramStyleFeedScreen';
 import CitizenTransparencyScreen from './src/screens/citizen/CitizenTransparencyScreen';
-import PersonalReports from './src/screens/citizen/PersonalReports';
 import CivicChatbotScreen from './src/screens/citizen/CivicChatbotScreen';
 import FeedbackScreen from './src/screens/feedback/FeedbackScreen';
 import SettingsScreen from './src/screens/citizen/SettingsScreen';
+
+// Post-Disaster Damage Intelligence redesign -- see src/screens/disaster/*.
+// The civic screens these replace (screens/citizen/CitizenDashboard,
+// ComplaintMapScreen, ComplaintDetailScreen, ComplaintFeedScreen,
+// InstagramStyleFeedScreen, PersonalReports, screens/complaint/
+// MultiStepSubmitComplaintScreen, and screens/admin/AdminDashboard,
+// EnhancedAdminDashboard, ModernAdminDashboard, PriorityQueue,
+// AdminComplaintDetails, AdminComplaintMapScreen) are left on disk,
+// unimported, for reference -- not deleted.
+import CitizenHomeScreen from './src/screens/disaster/CitizenHomeScreen';
+import ReportDamageScreen from './src/screens/disaster/ReportDamageScreen';
+import IncidentMapScreen from './src/screens/disaster/IncidentMapScreen';
+import IncidentFeedScreen from './src/screens/disaster/IncidentFeedScreen';
+import MyObservationsScreen from './src/screens/disaster/MyObservationsScreen';
+import ObservationDetailScreen from './src/screens/disaster/ObservationDetailScreen';
+import SituationRoomDashboardScreen from './src/screens/disaster/SituationRoomDashboardScreen';
+import PriorityQueueScreen from './src/screens/disaster/PriorityQueueScreen';
+import AlertsScreen from './src/screens/disaster/AlertsScreen';
 
 const Stack = createStackNavigator();
 
@@ -81,7 +86,7 @@ export default function App() {
           resizeMode="contain"
         />
         <Text style={styles.splashText}>{i18n.t('auth:welcome.brand', 'CITYZEN')}</Text>
-        <Text style={styles.splashSubtext}>{i18n.t('auth:welcome.portalLabel', 'Institutional Civic Portal')}</Text>
+        <Text style={styles.splashSubtext}>{i18n.t('auth:welcome.portalLabel', 'Post-Disaster Damage Intelligence')}</Text>
       </View>
     );
   }
@@ -115,28 +120,31 @@ export default function App() {
         <Stack.Screen name="Login" component={LoginScreen} />
         <Stack.Screen name="Signup" component={SignupScreen} />
         
-        {/* Citizen Screens */}
-        <Stack.Screen name="CitizenDashboard" component={CitizenDashboard} />
-        <Stack.Screen name="SubmitComplaint" component={MultiStepSubmitComplaintScreen} />
-        <Stack.Screen name="ComplaintMap" component={ComplaintMapScreen} />
-        <Stack.Screen name="ComplaintDetail" component={ComplaintDetailScreen} />
-        <Stack.Screen name="ComplaintFeed" component={ComplaintFeedScreen} />
-        <Stack.Screen name="InstagramFeed" component={InstagramStyleFeedScreen} />
+        {/* Citizen Screens -- Post-Disaster Damage Intelligence redesign */}
+        <Stack.Screen name="CitizenDashboard" component={CitizenHomeScreen} />
+        <Stack.Screen name="SubmitComplaint" component={ReportDamageScreen} />
+        <Stack.Screen name="ComplaintMap" component={IncidentMapScreen} />
+        <Stack.Screen name="ComplaintDetail" component={ObservationDetailScreen} />
+        <Stack.Screen name="ComplaintFeed" component={IncidentFeedScreen} />
         <Stack.Screen name="CitizenTransparency" component={CitizenTransparencyScreen} />
-        <Stack.Screen name="PersonalReports" component={PersonalReports} />
+        <Stack.Screen name="PersonalReports" component={MyObservationsScreen} />
         <Stack.Screen name="CivicChatbot" component={CivicChatbotScreen} />
         <Stack.Screen name="FeedbackScreen" component={FeedbackScreen} />
         <Stack.Screen name="Settings" component={SettingsScreen} />
-        
-        {/* Admin Screens */}
-        <Stack.Screen name="AdminDashboard" component={AdminDashboard} />
-        <Stack.Screen name="EnhancedAdminDashboard" component={EnhancedAdminDashboard} />
-        <Stack.Screen name="ModernAdminDashboard" component={ModernAdminDashboard} />
-        <Stack.Screen name="PriorityQueue" component={PriorityQueue} />
+        <Stack.Screen name="ObservationDetail" component={ObservationDetailScreen} />
+        <Stack.Screen name="DisasterAlerts" component={AlertsScreen} />
+
+        {/* Admin Screens -- Post-Disaster Damage Intelligence redesign */}
+        <Stack.Screen name="AdminDashboard" component={SituationRoomDashboardScreen} />
+        <Stack.Screen name="PriorityQueue" component={PriorityQueueScreen} />
         <Stack.Screen name="CitizenManagement" component={CitizenManagement} />
         <Stack.Screen name="CitizenDetails" component={CitizenDetails} />
-        <Stack.Screen name="ComplaintDetails" component={AdminComplaintDetails} />
-        <Stack.Screen name="AdminComplaintMap" component={AdminComplaintMapScreen} />
+        <Stack.Screen name="ComplaintDetails" component={ObservationDetailScreen} />
+        <Stack.Screen
+          name="AdminComplaintMap"
+          component={IncidentMapScreen}
+          initialParams={{ destinationRouteName: 'ComplaintDetails' }}
+        />
       </Stack.Navigator>
       <LanguageSwitcherFAB />
     </NavigationContainer>

@@ -84,6 +84,12 @@ validation.
 | `ENABLE_LOCATION_FALLBACK` | No | `true` | Whether to fall back to OSM-based services if Google Places fails. |
 | `PLACES_API_RATE_LIMIT` / `GEOCODING_API_RATE_LIMIT` | No | — | Soft rate-limit hints used internally. |
 
+### Dynamic (anti-starvation) priority engine
+
+| Variable | Required | Default | Description |
+|---|:---:|---|---|
+| `DYNAMIC_PRIORITY_INTERVAL_MIN` | No | `15` | How often (minutes) `services/dynamicPriority/recomputeJob.js` re-ranks every open, not-yet-triaged complaint using the trend forecast and neglect-debt scheduler. |
+
 ### Deployment metadata
 
 | Variable | Required | Description |

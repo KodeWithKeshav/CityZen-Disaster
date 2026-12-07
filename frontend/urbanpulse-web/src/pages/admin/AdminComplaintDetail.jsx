@@ -11,6 +11,7 @@ import ExplainAiModal from '../../components/ExplainAiModal'
 import GeometryEstimateCard from '../../components/GeometryEstimateCard'
 import ScoreBreakdownPanel from '../../components/admin/ScoreBreakdownPanel'
 import ComplaintWorkflowPanel from '../../components/admin/ComplaintWorkflowPanel'
+import DynamicPriorityPanel from '../../components/admin/DynamicPriorityPanel'
 
 export default function AdminComplaintDetail() {
   const { t, i18n } = useTranslation(['admin', 'citizen', 'complaint', 'common'])
@@ -260,6 +261,9 @@ export default function AdminComplaintDetail() {
 
       {/* Score Breakdown (collapsible) */}
       <ScoreBreakdownPanel breakdown={activeComplaint.priority_breakdown} />
+
+      {/* Time-aware forecast + neglect-debt scheduler (services/dynamicPriority/*) */}
+      <DynamicPriorityPanel complaintId={id} breakdown={activeComplaint.priority_breakdown} />
 
       {/* Geometry Estimation */}
       <GeometryEstimateCard

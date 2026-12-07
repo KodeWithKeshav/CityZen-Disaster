@@ -4,9 +4,12 @@ import { HiX, HiSparkles, HiRefresh, HiShieldCheck } from 'react-icons/hi';
 import { makeApiCall, apiClient } from '../services/api';
 import { useTranslatedText } from '../context/TranslationContext';
 
-export default function ExplainAiModal({ isOpen, onClose, imageUrl, title, category }) {
+// `endpoint` defaults to the civic app's /image-analysis/explain (its
+// original behaviour, untouched) -- pass apiClient.disaster.explainEvidence
+// to point this same modal at the new disaster SAM3 workflow instead.
+export default function ExplainAiModal({ isOpen, onClose, imageUrl, title, category, endpoint }) {
   const { t } = useTranslation(['admin', 'complaint']);
-  const displayTitle = useTranslatedText(title || t('admin:complaintDossier.civicIncident'));
+  const displayTitle = useTranslatedText(title || (endpoint ? 'Observation' : t('admin:complaintDossier.civicIncident')));
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
   const [data, setData] = useState(null);
@@ -21,9 +24,12 @@ export default function ExplainAiModal({ isOpen, onClose, imageUrl, title, categ
     setLoading(true);
     setError(null);
     try {
-      const res = await makeApiCall(apiClient.imageAnalysis.explain, {
+      // Sent as both keys: the civic endpoint reads `category`, the
+      // disaster endpoint reads `hazardTypeCode` -- each ignores the key it
+      // doesn't recognize, so this one body works for either `endpoint`.
+      const res = await makeApiCall(endpoint || apiClient.imageAnalysis.explain, {
         method: 'POST',
-        body: JSON.stringify({ imageUrl, category }),
+        body: JSON.stringify({ imageUrl, category, hazardTypeCode: category }),
       });
 
       if (reqId !== requestIdRef.current) return;
@@ -68,7 +74,9 @@ export default function ExplainAiModal({ isOpen, onClose, imageUrl, title, categ
 
   if (!isOpen) return null;
 
-  const rawAnnotated = data?.annotatedImage?.value;
+  // Civic endpoint nests it as annotatedImage.value; the disaster endpoint
+  // returns a flat annotatedImageBase64 string -- support both shapes.
+  const rawAnnotated = data?.annotatedImage?.value || data?.annotatedImageBase64;
   const annotatedSrc = rawAnnotated
     ? (rawAnnotated.startsWith('data:') || rawAnnotated.startsWith('http')
         ? rawAnnotated

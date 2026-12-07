@@ -17,6 +17,43 @@
 
 ---
 
+> ## 🌊 Post-Disaster Damage Intelligence (research redesign)
+>
+> This codebase has been repurposed as the implementation behind a
+> disaster-science research paper: **Post-Disaster Damage Intelligence**, a
+> citizen-driven platform that verifies, consolidates and prioritises
+> post-disaster damage reports (flood-first, multi-hazard-ready) into
+> geospatial, trust-aware intelligence for responders.
+>
+> The civic-complaint use case described in the rest of this README is
+> **superseded, not deleted** — the original route files, screens and the
+> Kalman forecasting ("predictive") engine are all still on disk, simply
+> unmounted/unimported from the live app, for reference. What changed:
+>
+> | | Civic (original) | Disaster (current) |
+> |---|---|---|
+> | Domain model | `complaints` | `observations` (evidence) + `incidents` (consolidated events) |
+> | Priority engine | 4-signal AHP blend | 6-dimension AHP engine: severity, evidence confidence, population impact, critical infrastructure, **Access-Loss Index** (novel), time & change |
+> | Predictive/forecasting | Kalman trend filter (`services/dynamicPriority/*`) | **disconnected** per the redesign brief — disaster alerts ingestion only, no forecasting |
+> | Vision model | Roboflow SAM3 "CityZen SAM3 2" workflow | **separate, new** SAM3 workflow (`ROBOFLOW_DISASTER_WORKFLOW`) — the original workflow is untouched and unused here |
+> | Real-time alerts | none | Open-Meteo severe weather + USGS earthquakes + GDACS floods/cyclones |
+> | Evidence provenance | implicit | explicit state machine: `reported → ai_assessed → corroborated → human_reviewed` |
+> | Database | existing Supabase project | a **new, separate** Supabase project (see `backend/database/disaster/*.sql`) — the original database is never read or written by this redesign |
+>
+> Start here:
+> - `backend/database/disaster/001_core_schema.sql` + `002_seed_data.sql` — run against a **new** Supabase project
+> - `backend/.env.disaster.example` — new/changed environment variables, including the exact class list the new Roboflow workflow must produce
+> - `backend/services/disaster/priorityEngine.js` — the redesigned priority engine
+> - `frontend/urbanpulse-web/src/pages/disaster/*` and `frontend/app/src/screens/disaster/*` — the redesigned web and mobile UIs
+>
+> **Known gaps in this pass** (flagged honestly, not silently): the citizen
+> report flow is a single-screen form rather than the original's full
+> multi-step wizard; a response-agency management screen exists on web only,
+> not mobile; and the actual SAM3 Roboflow workflow asset still needs to be
+> created on roboflow.com using the class list in `.env.disaster.example`.
+
+---
+
 ## Table of Contents
 
 - [Overview](#overview)

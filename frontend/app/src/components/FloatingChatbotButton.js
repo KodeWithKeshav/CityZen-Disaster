@@ -66,7 +66,7 @@ const FloatingChatbotButton = ({ onPress, style }) => {
         onPress={handlePress}
         activeOpacity={0.8}
         accessibilityLabel="Open AI Assistant"
-        accessibilityHint="Get help with app features and civic issues"
+        accessibilityHint="Get help with app features and damage reporting"
       >
         <Ionicons 
           name="chatbubble-ellipses" 

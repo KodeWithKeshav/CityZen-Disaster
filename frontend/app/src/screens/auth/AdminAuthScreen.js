@@ -36,7 +36,7 @@ const AdminAuthScreen = ({ navigation }) => {
         </View>
         <Text style={styles.title}>{t('welcome.adminPortal.title', 'Admin Portal')}</Text>
         <Text style={styles.subtitle}>
-          {t('welcome.adminPortal.desc', 'Manage and oversee civic operations efficiently')}
+          {t('welcome.adminPortal.desc', 'Manage incidents, triage the priority queue, and coordinate response teams.')}
         </Text>
       </View>
 

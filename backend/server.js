@@ -96,27 +96,36 @@ app.use(express.urlencoded({ extended: true, limit: '10mb' }));
 const { authenticateUser, authorizeUserType } = require('./middleware/auth');
 app.use(authenticateUser);
 
-// Routes
+// ----------------------------------------------------------------------------
+// Routes -- Post-Disaster Damage Intelligence redesign
+// ----------------------------------------------------------------------------
+// Shared infrastructure, reused unchanged by the disaster app below: auth,
+// media upload/transcription/translation/TTS, chatbot, feedback, weather.
 app.use('/api/auth', require('./routes/auth'));
-app.use('/api/complaints', require('./routes/complaints'));
-app.use('/api/complaint-details', require('./routes/complaintDetails'));
-app.use('/api/admin', authorizeUserType(['admin']), require('./routes/admin'));
-app.use('/api/admin-enhanced', authorizeUserType(['admin']), require('./routes/adminMinimal'));
-app.use('/api/image-analysis', require('./routes/imageAnalysis'));
 app.use('/cloudinary', require('./routes/cloudinary'));
-app.use('/api/location-priority', require('./routes/locationPriority'));
-app.use('/api/heat-map', require('./routes/heatMap'));
 app.use('/api/transcribe', require('./routes/transcribe'));
 app.use('/api/translate', require('./routes/translate'));
 app.use('/api/chatbot', require('./routes/chatbot'));
 app.use('/api/tts', require('./routes/tts'));
-app.use('/api/statistics', require('./routes/statistics'));
-app.use('/api/transparency', require('./routes/transparency'));
-app.use('/api/emotion', require('./routes/emotion'));
-app.use('/api/simplified-votes', require('./routes/simplified-votes'));
-app.use('/api/guest-votes', require('./routes/guest-votes'));
 app.use('/api/feedback', require('./routes/feedback'));
 app.use('/api/weather', require('./routes/weather'));
+app.use('/api/image-analysis', require('./routes/imageAnalysis'));
+
+// New disaster-domain routes (see routes/disaster/*, services/disaster/*).
+app.use('/api/disaster/observations', require('./routes/disaster/observations'));
+app.use('/api/disaster/incidents', require('./routes/disaster/incidents'));
+app.use('/api/disaster/alerts', require('./routes/disaster/alerts'));
+app.use('/api/disaster/admin', authorizeUserType(['admin']), require('./routes/disaster/admin'));
+app.use('/api/disaster/flood-intel', require('./routes/disaster/floodIntelligence'));
+
+// The civic-complaint route files below are intentionally left UNMOUNTED
+// (not deleted -- see the redesign plan): routes/complaints.js,
+// routes/adminComplaints.js (mounted inside routes/admin.js),
+// routes/heatMap.js, routes/locationPriority.js and
+// routes/dynamicPriority.js (the Kalman forecasting/"predictive" engine,
+// disconnected per the redesign's explicit instruction) are all still on
+// disk, untouched, for reference or a future restore -- they are simply no
+// longer part of the live app.
 
 // Health check
 app.get('/health', (req, res) => {
@@ -130,13 +139,14 @@ app.get('/health', (req, res) => {
 // Root route
 app.get('/', (req, res) => {
   res.json({
-    message: 'Welcome to CivicStack API',
-    version: '1.0.0',
+    message: 'Post-Disaster Damage Intelligence API',
+    version: '2.0.0',
     endpoints: [
       '/api/auth - Authentication routes',
-      '/api/complaints - Complaint management',
-      '/api/admin - Basic admin dashboard',
-      '/api/admin-enhanced - Advanced admin workflow management',
+      '/api/disaster/observations - Submit and review damage observations',
+      '/api/disaster/incidents - Consolidated, prioritised damage incidents',
+      '/api/disaster/alerts - Real-time weather/earthquake/flood-cyclone alerts',
+      '/api/disaster/admin - Hazard types, response agencies, dashboard stats',
       '/health - Health check'
     ]
   });
@@ -170,20 +180,21 @@ app.use((err, req, res, next) => {
 // multiple test files can import it concurrently without a port conflict.
 if (require.main === module) {
   app.listen(port, host, () => {
-    console.log(`🚀 CivicStack Backend Server is running on ${url}`);
+    console.log(`🚀 Post-Disaster Damage Intelligence Backend is running on ${url}`);
     console.log(`📊 Health check: ${url}/health`);
     console.log(`📱 API endpoints: ${url}/api`);
     console.log(`🌐 Environment: ${process.env.NODE_ENV || 'development'}`);
     console.log('⭐ Server is ready to accept connections');
-
-    // Without Cloudflare Workers AI, the in-process DistilBERT model is the
-    // primary sentiment source, so warm it up now (in the background). With
-    // Cloudflare configured it is only loaded lazily if Cloudflare fails.
-    const { emotionService } = require('./services/EmotionAnalysisService');
-    if (!emotionService.getCloudflareConfig()) {
-      emotionService.loadInProcessModel();
-    }
   });
+
+  // Background jobs -- only started for the real process, never when this
+  // file is require()d by the test suite (see comment above), so tests
+  // never spin up a live cron tick against the test database. Replaces the
+  // civic app's dynamicPriority/recomputeJob (the Kalman forecasting
+  // "predictive engine", disconnected per the redesign) with the disaster
+  // alerts poller -- a data-ingestion job, not a forecasting one (see
+  // services/disaster/alerts/alertsPoller.js module doc).
+  require('./services/disaster/alerts/alertsPoller').startDisasterAlertsScheduler();
 }
 
 module.exports = app;

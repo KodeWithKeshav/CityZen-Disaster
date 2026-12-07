@@ -1,7 +1,28 @@
+const axios = require('axios');
 const { supabase } = require('../config/supabase');
 const { runPotholeGeometryWorkflow } = require('./imageAnalysisService');
 const { estimateGeometry } = require('./potholeGeometryMath');
 const geometryConfig = require('./potholeGeometryConfig');
+const { geometryToSeverity } = require('./dynamicPriority/severityIndex');
+const { recordHazardMeasurement } = require('./dynamicPriority/hazardMeasurementStore');
+const { rotateGroundOffsetToWorld, projectWorldPosition } = require('./geoProjection');
+const { computeImageHash } = require('./perceptualHash');
+
+/**
+ * Best-effort whole-photo hash for the duplicate matcher (see
+ * perceptualHash.js and duplicateComplaintService.js). Never throws --
+ * a failed fetch/decode just means this measurement has no hash, which
+ * callers already treat as "skip the hash gate", not an error.
+ */
+async function safeComputeImageHash(imageUrl) {
+  try {
+    const res = await axios.get(imageUrl, { responseType: 'arraybuffer', timeout: 15000 });
+    return await computeImageHash(Buffer.from(res.data));
+  } catch (err) {
+    console.error('⚠️ Could not hash image for duplicate matching (continuing without it):', err.message);
+    return null;
+  }
+}
 
 /**
  * Orchestrates pothole footprint/depth estimation for one complaint: calls
@@ -37,11 +58,34 @@ function sanitizeDeviceTilt(deviceTilt) {
   return deviceTilt;
 }
 
-async function estimateAndPersistGeometry({ complaintId, imageUrl, category, primaryClass, deviceTilt: rawDeviceTilt } = {}) {
+// Compass heading is unverified sensor data too (expo-sensors Magnetometer),
+// same discipline as sanitizeDeviceTilt above -- a value outside [0, 360)
+// means a bad/garbled reading, discarded in favor of "no heading available"
+// (world-position projection is skipped, see estimateAndPersistGeometry)
+// rather than silently rotating a ground offset by nonsense.
+function sanitizeDeviceHeading(deviceHeading) {
+  if (typeof deviceHeading !== 'number' || !Number.isFinite(deviceHeading)) return null;
+  if (deviceHeading < 0 || deviceHeading >= 360) return null;
+  return deviceHeading;
+}
+
+async function estimateAndPersistGeometry({
+  complaintId,
+  imageUrl,
+  category,
+  primaryClass,
+  deviceTilt: rawDeviceTilt,
+  deviceHeading: rawDeviceHeading,
+  phoneLatitude,
+  phoneLongitude,
+  gpsAccuracyM,
+  measurementSource = 'initial_report',
+} = {}) {
   if (!complaintId) {
     return { status: 'failed', error: 'No complaintId provided' };
   }
   const deviceTilt = sanitizeDeviceTilt(rawDeviceTilt);
+  const deviceHeading = sanitizeDeviceHeading(rawDeviceHeading);
   const normCategory = typeof category === 'string' ? category.trim().toLowerCase() : '';
   const normPrimary = typeof primaryClass === 'string' ? primaryClass.trim().toLowerCase() : '';
   const applicable = normCategory === 'pothole' || normPrimary === 'pothole';
@@ -92,6 +136,31 @@ async function estimateAndPersistGeometry({ complaintId, imageUrl, category, pri
 
     const result = estimateGeometry(best, camera, geometryConfig);
 
+    // World-position projection: only possible when this call has a usable
+    // ground offset (3+ rim points, see potholeGeometryMath.js), a real
+    // compass heading, and the submitting phone's own GPS fix. Falls back to
+    // leaving these columns untouched (duplicateComplaintService.js then
+    // falls back to the phone's raw location_latitude/longitude for this
+    // complaint) rather than ever writing a position built from missing data.
+    let estimatedPosition = null;
+    if (
+      result.groundOffsetRightM !== null && result.groundOffsetForwardM !== null &&
+      deviceHeading !== null &&
+      Number.isFinite(phoneLatitude) && Number.isFinite(phoneLongitude)
+    ) {
+      const worldOffset = rotateGroundOffsetToWorld({
+        rightM: result.groundOffsetRightM,
+        forwardM: result.groundOffsetForwardM,
+        headingDeg: deviceHeading,
+      });
+      estimatedPosition = worldOffset
+        ? projectWorldPosition({ latitude: phoneLatitude, longitude: phoneLongitude, ...worldOffset })
+        : null;
+    }
+
+    const positionUncertaintyM = (Number.isFinite(gpsAccuracyM) ? gpsAccuracyM : 0)
+      + geometryConfig.PROJECTED_POSITION_ERROR_M;
+
     await safeUpdate(complaintId, {
       estimated_width_cm: result.widthCm,
       estimated_length_cm: result.lengthCm,
@@ -103,6 +172,29 @@ async function estimateAndPersistGeometry({ complaintId, imageUrl, category, pri
       geometry_status: 'completed',
       geometry_error: null,
       geometry_computed_at: new Date().toISOString(),
+      ...(estimatedPosition
+        ? {
+            pothole_estimated_latitude: estimatedPosition.latitude,
+            pothole_estimated_longitude: estimatedPosition.longitude,
+            pothole_position_uncertainty_m: positionUncertaintyM,
+          }
+        : {}),
+    });
+
+    // Record this as a real severity reading for the time-aware priority
+    // engine (services/dynamicPriority/trendFilter.js) -- this is what
+    // actually makes a second citizen's photo of the same pothole count
+    // toward re-ranking it, instead of only adding an upvote (see the
+    // duplicate-complaint branch in routes/complaints.js, which now calls
+    // this same function with measurementSource: 'duplicate_photo').
+    const cropPhash = await safeComputeImageHash(imageUrl);
+    await recordHazardMeasurement({
+      complaintId,
+      severityX: geometryToSeverity({ depthCm: result.depthCm, areaCm2: result.areaCm2 }),
+      trustRho: result.confidence,
+      source: measurementSource,
+      rawPayload: { areaCm2: result.areaCm2, depthCm: result.depthCm, geometryMethod: geometryConfig.GEOMETRY_METHOD_VERSION },
+      cropPhash,
     });
 
     return { status: 'completed', result };

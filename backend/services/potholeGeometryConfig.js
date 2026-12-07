@@ -80,6 +80,15 @@ const RIM_RESAMPLE_POINT_COUNT = 28;
 
 const GEOMETRY_METHOD_VERSION = 'homography_imu_tilt_v1+depth_anything_v3_small';
 
+// PROJECTED_POSITION_ERROR_M: extra positional uncertainty (meters) added on
+// top of the phone's own GPS accuracy when storing a pothole's
+// geometry-projected world position (services/geoProjection.js). Accounts
+// for compass-heading noise and the homography's own assumptions (assumed
+// FOV, assumed/IMU tilt) compounding over the few meters of ground offset
+// typically involved -- an engineering default, not a measured error bound,
+// same convention as every other constant in this file.
+const PROJECTED_POSITION_ERROR_M = 3;
+
 module.exports = {
   CAMERA_HEIGHT_M,
   CAMERA_TILT_DEG,
@@ -91,4 +100,5 @@ module.exports = {
   MAX_PLAUSIBLE_DEPTH_CM,
   RIM_RESAMPLE_POINT_COUNT,
   GEOMETRY_METHOD_VERSION,
+  PROJECTED_POSITION_ERROR_M,
 };

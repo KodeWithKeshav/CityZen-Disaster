@@ -5,9 +5,9 @@ import { useAuth } from '../context/AuthContext'
 import { useTranslatedText } from '../context/TranslationContext'
 import LanguageSwitcher from '../components/LanguageSwitcher'
 import {
-  HiViewGrid, HiDocumentText, HiExclamationCircle, HiMap,
+  HiViewGrid, HiExclamationCircle, HiMap,
   HiUsers, HiCog, HiLogout, HiSearch, HiOfficeBuilding,
-  HiBell, HiQuestionMarkCircle, HiMenu, HiX
+  HiBell, HiQuestionMarkCircle, HiMenu, HiX, HiOutlineCloud
 } from 'react-icons/hi'
 
 export default function AdminLayout() {
@@ -19,12 +19,13 @@ export default function AdminLayout() {
   const [activePopover, setActivePopover] = useState(null) // 'notifications' | 'help' | null
 
   const navLinks = [
-    { to: '/admin/dashboard', label: t('nav.admin.dashboard'), icon: HiViewGrid },
-    { to: '/admin/complaints', label: t('nav.admin.complaints'), icon: HiDocumentText },
-    { to: '/admin/priority', label: t('nav.admin.priority'), icon: HiExclamationCircle },
-    { to: '/admin/map', label: t('nav.admin.map'), icon: HiMap },
+    { to: '/admin/dashboard', label: 'Situation Room', icon: HiViewGrid },
+    { to: '/admin/disaster/priority', label: 'Priority Queue', icon: HiExclamationCircle },
+    { to: '/admin/disaster/map', label: 'Incident Map', icon: HiMap },
+    { to: '/admin/disaster/alerts', label: 'Alerts', icon: HiBell },
+    { to: '/admin/disaster/flood-intel', label: 'Flood Intelligence', icon: HiOutlineCloud },
     { to: '/admin/citizens', label: t('nav.admin.citizens'), icon: HiUsers },
-    { to: '/admin/workforce', label: t('nav.admin.workforce'), icon: HiOfficeBuilding },
+    { to: '/admin/disaster/response-teams', label: 'Response Teams', icon: HiOfficeBuilding },
   ]
 
   const handleLogout = () => {
@@ -34,8 +35,9 @@ export default function AdminLayout() {
 
   const handleSearchSubmit = (e) => {
     e.preventDefault()
-    const trimmed = searchQuery.trim()
-    navigate(trimmed ? `/admin/complaints?q=${encodeURIComponent(trimmed)}` : '/admin/complaints')
+    // No incident free-text search endpoint in this pass -- route to the
+    // priority queue, the closest full-incident listing view.
+    navigate('/admin/disaster/priority')
     setMobileNavOpen(false)
   }
 
@@ -218,22 +220,22 @@ export default function AdminLayout() {
 
               {activePopover === 'notifications' && (
                 <div className="space-y-2 text-on-surface-variant">
-                  <p>{t('popovers.notificationsDesc')}</p>
+                  <p>Live weather, seismic and GDACS alerts are shown on the Alerts page and as a banner across the dashboard.</p>
                   <button
                     type="button"
-                    onClick={() => { setActivePopover(null); navigate('/admin/priority') }}
+                    onClick={() => { setActivePopover(null); navigate('/admin/disaster/alerts') }}
                     className="btn-secondary w-full py-1.5 text-xs"
                   >
-                    {t('nav.admin.priority')}
+                    View Alerts
                   </button>
                 </div>
               )}
 
               {activePopover === 'help' && (
                 <div className="space-y-1.5 text-on-surface-variant leading-relaxed">
-                  <p><strong className="text-on-surface">{t('nav.admin.priority')}:</strong> {t('popovers.helpPriorityDesc')}</p>
-                  <p><strong className="text-on-surface">{t('nav.admin.complaints')}:</strong> {t('popovers.helpComplaintsDesc')}</p>
-                  <p><strong className="text-on-surface">{t('nav.admin.map')}:</strong> {t('popovers.helpMapDesc')}</p>
+                  <p><strong className="text-on-surface">Priority Queue:</strong> incidents ranked by the 6-dimension AHP engine.</p>
+                  <p><strong className="text-on-surface">Incident Map:</strong> geospatial view of consolidated damage incidents.</p>
+                  <p><strong className="text-on-surface">Alerts:</strong> live Open-Meteo/USGS/GDACS feed.</p>
                 </div>
               )}
 

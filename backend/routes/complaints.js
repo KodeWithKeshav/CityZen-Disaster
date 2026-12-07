@@ -1,4 +1,5 @@
 const crypto = require('crypto');
+const axios = require('axios');
 const express = require('express');
 const router = express.Router();
 const { supabase } = require('../config/supabase');
@@ -6,12 +7,32 @@ const LocationPriorityService = require('../services/LocationPriorityService');
 const { emotionService } = require('../services/EmotionAnalysisService');
 const { analyzeTextAuthenticityBlended } = require('../services/TextAuthenticityService');
 const priorityConfig = require('../services/priorityConfig');
-const potholeGeometryService = require('../services/potholeGeometryService');
+const { recordRepeatPhotoMeasurement } = require('../services/dynamicPriority/measurementRouter');
 const { castUpvote, toggleUpvote } = require('../services/voteService');
 const { findNearbyDuplicateComplaint } = require('../services/duplicateComplaintService');
+const { computeImageHash } = require('../services/perceptualHash');
 const { stripAdminOnlyFields, stripAdminOnlyFieldsFromList } = require('../utils/sanitizeComplaint');
 const TranslationService = require('../services/TranslationService');
 const ReportIntegrityService = require('../services/ReportIntegrityService');
+
+/**
+ * Best-effort whole-photo hash of the new submission's photo, computed
+ * BEFORE the duplicate-match decision so duplicateComplaintService.js can
+ * score visual similarity against in-radius candidates (see its module doc
+ * and services/perceptualHash.js). Never throws -- a failed fetch/decode
+ * just means the match falls back to plain nearest-in-radius matching,
+ * same as a text-only submission with no photo at all.
+ */
+async function safeComputeSubmissionPhotoHash(imageUrl) {
+  if (!imageUrl) return null;
+  try {
+    const res = await axios.get(imageUrl, { responseType: 'arraybuffer', timeout: 15000 });
+    return await computeImageHash(Buffer.from(res.data));
+  } catch (err) {
+    console.error('⚠️ Could not hash submitted photo for duplicate matching (continuing without it):', err.message);
+    return null;
+  }
+}
 
 // Initialize services
 const locationPriorityService = new LocationPriorityService();
@@ -120,11 +141,11 @@ router.post('/integrity-check', async (req, res) => {
  * location are known, so a citizen can add their vote to an existing nearby
  * report before writing anything. Uses the same 40 m / same-category rule as
  * /submit; nothing is written here.
- * Body: { category, latitude, longitude }
+ * Body: { category, latitude, longitude, accuracy? }
  */
 router.post('/check-duplicate', async (req, res) => {
   try {
-    const { category, latitude, longitude } = req.body || {};
+    const { category, latitude, longitude, accuracy } = req.body || {};
     const normalizedCategory = typeof category === 'string' ? category.trim().toLowerCase() : '';
     if (!normalizedCategory) {
       return res.status(400).json({ success: false, message: 'category is required' });
@@ -135,6 +156,7 @@ router.post('/check-duplicate', async (req, res) => {
       category: normalizedCategory,
       latitude,
       longitude,
+      accuracyMeters: accuracy,
     });
 
     if (!duplicate) {
@@ -444,18 +466,28 @@ router.post('/submit', async (req, res) => {
     }
 
     // --- Duplicate-complaint detection -------------------------------
-    // Same category within ~40m of an existing non-resolved complaint ->
-    // add this submitter's upvote to it instead of creating a new row (see
-    // services/duplicateComplaintService.js). Runs before the image/text
-    // validation and priority-scoring below, since a duplicate skips all
-    // of that entirely - no point spending a Roboflow/emotion-analysis
-    // call on a submission that isn't going to become a new complaint.
+    // Same category within an accuracy-aware radius of an existing
+    // non-resolved complaint -> add this submitter's upvote to it instead
+    // of creating a new row (see services/duplicateComplaintService.js).
+    // Runs before the image/text validation and priority-scoring below,
+    // since a duplicate skips all of that entirely - no point spending a
+    // Roboflow/emotion-analysis call on a submission that isn't going to
+    // become a new complaint.
+    //
+    // The one exception is this cheap whole-photo hash: duplicateComplaintService.js
+    // needs it UP FRONT to score visual similarity against candidates (see
+    // its module doc for why this doesn't wait for the full Roboflow
+    // pipeline), so it's computed here regardless of duplicate-or-not.
+    const submissionPhotoHash = await safeComputeSubmissionPhotoHash(normalizedImageUrl);
+
     const duplicateComplaint = hasValidCoords
       ? await findNearbyDuplicateComplaint({
         supabase,
         category: normalizedCategory,
         latitude: lat,
         longitude: lng,
+        accuracyMeters: locationData?.accuracy,
+        photoHash: submissionPhotoHash,
       })
       : null;
 
@@ -466,6 +498,30 @@ router.post('/submit', async (req, res) => {
       );
 
       const { voteCount, alreadyVoted } = await castUpvote(supabase, duplicateComplaint.id, { userId: userUuid });
+
+      // Measure THIS repeat photo against the existing complaint, instead
+      // of discarding it after the upvote above -- this is what lets the
+      // dynamic priority engine (services/dynamicPriority/trendFilter.js)
+      // actually see a hazard getting worse over time via real repeat
+      // photos, rather than only ever knowing about its first-report
+      // severity. measurementRouter picks true geometry vs. the weaker
+      // detection-count proxy by category (see its module doc).
+      // Fire-and-forget, same non-blocking pattern as the
+      // initial-submission call below.
+      if (normalizedImageUrl) {
+        recordRepeatPhotoMeasurement({
+          complaintId: duplicateComplaint.id,
+          category: duplicateComplaint.category,
+          imageUrl: normalizedImageUrl,
+          imageValidation,
+          deviceTilt: req.body?.deviceTilt ?? null,
+          deviceHeading: req.body?.deviceHeading ?? null,
+          latitude: lat,
+          longitude: lng,
+          accuracyMeters: locationData?.accuracy,
+          source: 'duplicate_photo',
+        }).catch((e) => console.error('❌ Duplicate-photo measurement error (non-blocking):', e.message));
+      }
 
       return res.json({
         success: true,
@@ -590,6 +646,13 @@ router.post('/submit', async (req, res) => {
       location_latitude: normalizedLocationData.latitude,
       location_longitude: normalizedLocationData.longitude,
 
+      // This report's own GPS accuracy (meters), when the client provided
+      // one. Dropped gracefully by filterComplaintDataForInsertion() if the
+      // database/add_location_accuracy_to_complaints.sql migration hasn't
+      // run yet. Read back by duplicateComplaintService.js to narrow the
+      // duplicate-match radius for future nearby submissions.
+      location_accuracy_m: Number.isFinite(Number(locationData?.accuracy)) ? Number(locationData.accuracy) : null,
+
       // Try both versions of fields to increase compatibility
       location_address: (typeof locationData.address === 'string' && locationData.address.trim())
         ? locationData.address.trim()
@@ -678,20 +741,23 @@ router.post('/submit', async (req, res) => {
       if (complaint && complaint[0] && complaint[0].id) {
         const complaintId = complaint[0].id;
 
-        // Fire-and-forget pothole footprint/depth estimation (see
-        // services/potholeGeometryService.js and PRIORITY_ENGINE plan doc
-        // "Pothole Footprint & Depth Estimation"). Deliberately NOT
-        // awaited and wrapped in .catch() so a slow/failed Roboflow call
-        // can never delay or fail the citizen's response below.
-        potholeGeometryService
-          .estimateAndPersistGeometry({
-            complaintId,
-            imageUrl: normalizedImageUrl,
-            category: normalizedCategory,
-            primaryClass: imageValidation?.primaryClass || null,
-            deviceTilt: req.body?.deviceTilt ?? null, // present once the mobile app sends it (Phase 2)
-          })
-          .catch((e) => console.error('❌ Geometry estimation error (non-blocking):', e.message));
+        // Fire-and-forget first measurement for the dynamic priority engine
+        // (true geometry for potholes, the detection-count proxy for other
+        // growing categories -- see services/dynamicPriority/measurementRouter.js).
+        // Deliberately NOT awaited and wrapped in .catch() so a slow/failed
+        // Roboflow call can never delay or fail the citizen's response below.
+        recordRepeatPhotoMeasurement({
+          complaintId,
+          category: normalizedCategory,
+          imageUrl: normalizedImageUrl,
+          imageValidation,
+          deviceTilt: req.body?.deviceTilt ?? null, // present once the mobile app sends it (Phase 2)
+          deviceHeading: req.body?.deviceHeading ?? null, // present once the mobile app sends it (Phase 2)
+          latitude: lat,
+          longitude: lng,
+          accuracyMeters: locationData?.accuracy,
+          source: 'initial_report',
+        }).catch((e) => console.error('❌ Initial measurement error (non-blocking):', e.message));
 
         // 1. Add entry to complaint_updates table
         const { error: updateError } = await supabase

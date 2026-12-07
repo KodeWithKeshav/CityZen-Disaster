@@ -112,6 +112,30 @@ export const apiClient = {
     data: `${API_BASE_URL}/api/heat-map/data`,
     statistics: `${API_BASE_URL}/api/heat-map/statistics`,
   },
+
+  // --- Post-Disaster Damage Intelligence (see backend/routes/disaster/*) ---
+  disaster: {
+    validateEvidence: `${API_BASE_URL}/api/disaster/observations/validate-evidence`,
+    explainEvidence: `${API_BASE_URL}/api/disaster/observations/explain`,
+    submitObservation: `${API_BASE_URL}/api/disaster/observations/submit`,
+    observations: `${API_BASE_URL}/api/disaster/observations`,
+    observationById: (id) => `${API_BASE_URL}/api/disaster/observations/${id}`,
+    confirmObservation: (id) => `${API_BASE_URL}/api/disaster/observations/${id}/confirm`,
+    reviewObservation: (id) => `${API_BASE_URL}/api/disaster/observations/${id}/review`,
+
+    incidents: `${API_BASE_URL}/api/disaster/incidents`,
+    incidentById: (id) => `${API_BASE_URL}/api/disaster/incidents/${id}`,
+    updateIncident: (id) => `${API_BASE_URL}/api/disaster/incidents/${id}`,
+    recomputeIncident: (id) => `${API_BASE_URL}/api/disaster/incidents/${id}/recompute`,
+
+    alertsActive: `${API_BASE_URL}/api/disaster/alerts/active`,
+    alertsAll: `${API_BASE_URL}/api/disaster/alerts`,
+    alertsRefresh: `${API_BASE_URL}/api/disaster/alerts/refresh`,
+
+    hazardTypes: `${API_BASE_URL}/api/disaster/admin/hazard-types`,
+    agencies: `${API_BASE_URL}/api/disaster/admin/agencies`,
+    stats: `${API_BASE_URL}/api/disaster/admin/stats`,
+  },
 };
 
 // Enhanced API call function with auto-discovery

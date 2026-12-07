@@ -11,7 +11,7 @@
       "resizeMode": "contain",
       "backgroundColor": "#ffffff"
     },
-    "description": "AI-powered civic complaint management system with location-based priority scoring",
+    "description": "AI-verified post-disaster damage reporting with real-time hazard alerts and response prioritisation",
     "plugins": [
       [
         "expo-location",

@@ -64,6 +64,12 @@ export const apiClient = {
     contractorStatus: (id) => `${API_BASE_URL}/api/admin-enhanced/contractors/${id}/status`,
   },
 
+  dynamicPriority: {
+    status: `${API_BASE_URL}/api/dynamic-priority/status`,
+    history: (complaintId) => `${API_BASE_URL}/api/dynamic-priority/history/${complaintId}`,
+    recomputeOne: (complaintId) => `${API_BASE_URL}/api/dynamic-priority/recompute/${complaintId}`,
+  },
+
   imageAnalysis: {
     validate: `${API_BASE_URL}/api/image-analysis/validate-image`,
     explain: `${API_BASE_URL}/api/image-analysis/explain`,
@@ -104,6 +110,39 @@ export const apiClient = {
   feedback: {
     submit: `${API_BASE_URL}/api/feedback/submit`,
     stats: `${API_BASE_URL}/api/feedback/stats`,
+  },
+
+  // --- Post-Disaster Damage Intelligence (see backend/routes/disaster/*) ---
+  disaster: {
+    validateEvidence: `${API_BASE_URL}/api/disaster/observations/validate-evidence`,
+    explainEvidence: `${API_BASE_URL}/api/disaster/observations/explain`,
+    submitObservation: `${API_BASE_URL}/api/disaster/observations/submit`,
+    observations: `${API_BASE_URL}/api/disaster/observations`,
+    observationById: (id) => `${API_BASE_URL}/api/disaster/observations/${id}`,
+    confirmObservation: (id) => `${API_BASE_URL}/api/disaster/observations/${id}/confirm`,
+    reviewObservation: (id) => `${API_BASE_URL}/api/disaster/observations/${id}/review`,
+
+    incidents: `${API_BASE_URL}/api/disaster/incidents`,
+    incidentById: (id) => `${API_BASE_URL}/api/disaster/incidents/${id}`,
+    updateIncident: (id) => `${API_BASE_URL}/api/disaster/incidents/${id}`,
+    recomputeIncident: (id) => `${API_BASE_URL}/api/disaster/incidents/${id}/recompute`,
+
+    alertsActive: `${API_BASE_URL}/api/disaster/alerts/active`,
+    alertsAll: `${API_BASE_URL}/api/disaster/alerts`,
+    alertsRefresh: `${API_BASE_URL}/api/disaster/alerts/refresh`,
+
+    hazardTypes: `${API_BASE_URL}/api/disaster/admin/hazard-types`,
+    agencies: `${API_BASE_URL}/api/disaster/admin/agencies`,
+    createAgency: `${API_BASE_URL}/api/disaster/admin/agencies`,
+    createResponder: `${API_BASE_URL}/api/disaster/admin/responders`,
+    stats: `${API_BASE_URL}/api/disaster/admin/stats`,
+
+    watchPoints: `${API_BASE_URL}/api/disaster/flood-intel/watch-points`,
+    createWatchPoint: `${API_BASE_URL}/api/disaster/flood-intel/watch-points`,
+    refreshWatchPoint: (id) => `${API_BASE_URL}/api/disaster/flood-intel/watch-points/${id}/refresh`,
+    deleteWatchPoint: (id) => `${API_BASE_URL}/api/disaster/flood-intel/watch-points/${id}`,
+    floodHotspots: `${API_BASE_URL}/api/disaster/flood-intel/hotspots`,
+    floodValidation: `${API_BASE_URL}/api/disaster/flood-intel/validation`,
   },
 };
 

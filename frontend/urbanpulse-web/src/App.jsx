@@ -7,26 +7,32 @@ import CitizenSignup from './pages/auth/CitizenSignup'
 import AdminSignup from './pages/auth/AdminSignup'
 
 import CitizenLayout from './layouts/CitizenLayout'
-import CitizenDashboard from './pages/citizen/CitizenDashboard'
-import ComplaintFeed from './pages/citizen/ComplaintFeed'
-import SubmitComplaint from './pages/citizen/SubmitComplaint'
-import ComplaintMap from './pages/citizen/ComplaintMap'
-import PersonalReports from './pages/citizen/PersonalReports'
-import ComplaintDetail from './pages/citizen/ComplaintDetail'
 import Chatbot from './pages/citizen/Chatbot'
 import FeedbackScreen from './pages/citizen/FeedbackScreen'
 import Transparency from './pages/citizen/Transparency'
 import CitizenSettings from './pages/citizen/Settings'
 
+// Post-Disaster Damage Intelligence redesign -- see src/pages/disaster/*.
+// The civic pages these replace (pages/citizen/CitizenDashboard,
+// ComplaintFeed, SubmitComplaint, ComplaintMap, PersonalReports,
+// ComplaintDetail and pages/admin/*) are left on disk, unimported, for
+// reference -- not deleted.
+import CitizenDashboard from './pages/disaster/CitizenDashboard'
+import IncidentFeed from './pages/disaster/IncidentFeed'
+import IncidentMap from './pages/disaster/IncidentMap'
+import ReportObservation from './pages/disaster/ReportObservation'
+import MyObservations from './pages/disaster/MyObservations'
+import CitizenIncidentDetail from './pages/disaster/CitizenIncidentDetail'
+
 import AdminLayout from './layouts/AdminLayout'
-import AdminDashboard from './pages/admin/AdminDashboard'
-import AdminComplaints from './pages/admin/AdminComplaints'
-import AdminComplaintDetail from './pages/admin/AdminComplaintDetail'
-import PriorityQueue from './pages/admin/PriorityQueue'
-import AdminComplaintMap from './pages/admin/AdminComplaintMap'
+import SituationRoomDashboard from './pages/disaster/SituationRoomDashboard'
+import IncidentDossier from './pages/disaster/IncidentDossier'
+import PriorityQueue from './pages/disaster/PriorityQueue'
+import Alerts from './pages/disaster/Alerts'
+import FloodIntelligence from './pages/disaster/FloodIntelligence'
+import ResponseTeams from './pages/disaster/ResponseTeams'
 import CitizenManagement from './pages/admin/CitizenManagement'
 import CitizenDetails from './pages/admin/CitizenDetails'
-import DepartmentsAndStaff from './pages/admin/DepartmentsAndStaff'
 import AdminSettings from './pages/admin/Settings'
 
 const getUserType = (user) => user?.userType || user?.role
@@ -81,12 +87,12 @@ export default function App() {
       <Route element={<RequireAuth allowedType="citizen" />}>
         <Route path="/citizen" element={<CitizenLayout />}>
           <Route index element={<Navigate to="dashboard" replace />} />
-          <Route path="feed" element={<ComplaintFeed />} />
+          <Route path="feed" element={<IncidentFeed />} />
           <Route path="dashboard" element={<CitizenDashboard />} />
-          <Route path="submit" element={<SubmitComplaint />} />
-          <Route path="map" element={<ComplaintMap />} />
-          <Route path="reports" element={<PersonalReports />} />
-          <Route path="complaint/:id" element={<ComplaintDetail />} />
+          <Route path="submit" element={<ReportObservation />} />
+          <Route path="map" element={<IncidentMap basePath="/citizen/complaint" dossierLabel="View Report" />} />
+          <Route path="reports" element={<MyObservations />} />
+          <Route path="complaint/:id" element={<CitizenIncidentDetail />} />
           <Route path="chatbot" element={<Chatbot />} />
           <Route path="feedback" element={<FeedbackScreen />} />
           <Route path="transparency" element={<Transparency />} />
@@ -97,14 +103,15 @@ export default function App() {
       <Route element={<RequireAuth allowedType="admin" />}>
         <Route path="/admin" element={<AdminLayout />}>
           <Route index element={<Navigate to="dashboard" replace />} />
-          <Route path="dashboard" element={<AdminDashboard />} />
-          <Route path="complaints" element={<AdminComplaints />} />
-          <Route path="complaints/:id" element={<AdminComplaintDetail />} />
-          <Route path="priority" element={<PriorityQueue />} />
-          <Route path="map" element={<AdminComplaintMap />} />
+          <Route path="dashboard" element={<SituationRoomDashboard />} />
+          <Route path="disaster/map" element={<IncidentMap />} />
+          <Route path="disaster/incidents/:id" element={<IncidentDossier />} />
+          <Route path="disaster/priority" element={<PriorityQueue />} />
+          <Route path="disaster/alerts" element={<Alerts />} />
+          <Route path="disaster/flood-intel" element={<FloodIntelligence />} />
+          <Route path="disaster/response-teams" element={<ResponseTeams />} />
           <Route path="citizens" element={<CitizenManagement />} />
           <Route path="citizens/:id" element={<CitizenDetails />} />
-          <Route path="workforce" element={<DepartmentsAndStaff />} />
           <Route path="settings" element={<AdminSettings />} />
         </Route>
       </Route>

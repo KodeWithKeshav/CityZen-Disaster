@@ -91,7 +91,7 @@ const CitizenLoginScreen = ({ navigation }) => {
             <Text style={styles.accessTitle}>{t('login.secureAccess', 'Secure Citizen Access')}</Text>
           </View>
           <Text style={styles.accessDescription}>
-            {t('login.secureAccessDesc', 'Institutional portal for secure identity verification and civic engagement. Restricted access.')}
+            {t('login.secureAccessDesc', 'Secure identity verification for disaster damage reporting. Restricted access.')}
           </Text>
         </View>
       </View>
@@ -193,7 +193,7 @@ const CitizenLoginScreen = ({ navigation }) => {
         {/* Security notice */}
         <View style={styles.securityNotice}>
           <Ionicons name="shield-checkmark-outline" size={14} color="#9CA3AF" />
-          <Text style={styles.securityText}>{t('login.protectedBy', 'Protected by Civic Protocol 256-bit encryption')}</Text>
+          <Text style={styles.securityText}>{t('login.protectedBy', 'Protected by 256-bit encryption')}</Text>
         </View>
 
         {/* Footer link */}

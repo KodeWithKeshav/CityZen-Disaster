@@ -1,0 +1,324 @@
+@import url('https://fonts.googleapis.com/css2?family=Epilogue:wght@500;600;700&family=Inter:wght@400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Civic Architectural Minimalism ─── */
+/* Design foundation: achromatic, 0px radius, 1px borders, no shadows */
+
+/* Base styles */
+body {
+	font-family: 'Inter', sans-serif;
+	background-color: #F7F9FF;
+	color: #181C20;
+	overflow-x: clip;
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+}
+
+#root {
+	min-height: 100vh;
+	min-height: 100dvh;
+}
+
+/* Remove ALL border-radius from everything (except the redesigned
+   complaint submission flow, which uses its own rounded design language) */
+*:not(.cz-flow *), *:not(.cz-flow *)::before, *:not(.cz-flow *)::after {
+	border-radius: 0px !important;
+}
+
+@layer components {
+	/* ─── Cards ─── */
+	.card {
+		@apply bg-white border border-black/15 p-4 sm:p-6;
+		box-shadow: none;
+	}
+
+	.card:hover {
+		box-shadow: none;
+	}
+
+	/* ─── Inputs ─── */
+	.input {
+		@apply w-full border border-black/20 px-3 sm:px-4 py-2.5 sm:py-3 text-sm text-on-surface placeholder:text-primary-400 focus:outline-none focus:ring-1 focus:ring-black focus:border-black bg-white;
+		font-family: 'Inter', sans-serif;
+	}
+
+	.input-admin {
+		@apply input;
+	}
+
+	/* ─── Buttons ─── */
+	.btn-primary {
+		@apply bg-black text-white font-semibold px-4 sm:px-6 py-2.5 sm:py-3 text-xs sm:text-sm uppercase tracking-wider hover:bg-primary-800 transition-colors disabled:opacity-40 disabled:cursor-not-allowed inline-flex items-center justify-center gap-2;
+		letter-spacing: 0.05em;
+	}
+
+	.btn-secondary {
+		@apply bg-white text-black font-semibold px-4 sm:px-6 py-2.5 sm:py-3 text-xs sm:text-sm border border-black hover:bg-cool-pearl transition-colors disabled:opacity-40 disabled:cursor-not-allowed inline-flex items-center justify-center gap-2 uppercase tracking-wider;
+	}
+
+	.btn-admin {
+		@apply btn-primary;
+	}
+
+	/* ─── Badges ─── */
+	.badge {
+		@apply inline-flex items-center px-3 py-1 text-xs font-semibold uppercase tracking-wider border;
+		letter-spacing: 0.06em;
+	}
+
+	.badge-pending {
+		@apply bg-surface-container-high text-on-surface border-black/20;
+	}
+
+	.badge-resolved {
+		@apply bg-black text-white border-black;
+	}
+
+	.badge-inprogress {
+		@apply bg-white text-on-surface border-black/40;
+	}
+
+	.badge-rejected {
+		@apply bg-civic-error/10 text-civic-error border-civic-error/30;
+	}
+
+	/* ─── Sidebar Navigation ─── */
+	.sidebar-link {
+		@apply flex items-center gap-3 px-4 py-3 text-primary-400 hover:text-on-surface hover:bg-surface-container-high/50 transition-colors text-sm;
+		font-family: 'Inter', sans-serif;
+	}
+
+	.sidebar-link.active {
+		@apply text-on-surface font-semibold bg-transparent border-l-2 border-black;
+	}
+
+	/* ─── Typography Classes ─── */
+	.text-display-xl {
+		font-family: 'Epilogue', sans-serif;
+		font-size: clamp(2.25rem, 6vw, 4.5rem);
+		font-weight: 700;
+		line-height: 1.1;
+		letter-spacing: -0.04em;
+	}
+
+	.text-headline-lg {
+		font-family: 'Epilogue', sans-serif;
+		font-size: clamp(1.625rem, 3.5vw, 2.5rem);
+		font-weight: 600;
+		line-height: 1.2;
+		letter-spacing: -0.02em;
+	}
+
+	.text-headline-md {
+		font-family: 'Epilogue', sans-serif;
+		font-size: clamp(1.25rem, 2.5vw, 1.5rem);
+		font-weight: 500;
+		line-height: 1.3;
+		letter-spacing: -0.01em;
+	}
+
+	.text-body-lg {
+		font-family: 'Inter', sans-serif;
+		font-size: 18px;
+		font-weight: 400;
+		line-height: 1.6;
+	}
+
+	.text-body-md {
+		font-family: 'Inter', sans-serif;
+		font-size: 16px;
+		font-weight: 400;
+		line-height: 1.6;
+	}
+
+	.text-label-sm {
+		font-family: 'Inter', sans-serif;
+		font-size: 12px;
+		font-weight: 600;
+		line-height: 1;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+	}
+
+	/* ─── Table Styles ─── */
+	.civic-table {
+		@apply w-full text-sm;
+	}
+
+	.civic-table thead {
+		@apply border-b border-black/15;
+	}
+
+	.civic-table th {
+		@apply px-4 py-3 text-left text-label-sm text-primary-400;
+	}
+
+	.civic-table tbody tr {
+		@apply border-b border-black/5 hover:bg-surface-container-low transition-colors cursor-pointer;
+	}
+
+	.civic-table td {
+		@apply px-4 py-3;
+	}
+}
+
+@layer utilities {
+	.fade-in {
+		animation: fade-in 0.3s ease-out;
+	}
+
+	.skeleton {
+		@apply bg-gradient-to-r from-surface-container-high via-surface-dim to-surface-container-high animate-pulse;
+	}
+
+	.line-clamp-1 {
+		overflow: hidden;
+		display: -webkit-box;
+		-webkit-box-orient: vertical;
+		-webkit-line-clamp: 1;
+	}
+
+	.line-clamp-2 {
+		overflow: hidden;
+		display: -webkit-box;
+		-webkit-box-orient: vertical;
+		-webkit-line-clamp: 2;
+	}
+
+	/* Grid background pattern */
+	.grid-bg {
+		background-image:
+			linear-gradient(rgba(0,0,0,0.04) 1px, transparent 1px),
+			linear-gradient(90deg, rgba(0,0,0,0.04) 1px, transparent 1px);
+		background-size: 48px 48px;
+	}
+
+	/* Architectural photo overlay */
+	.arch-overlay {
+		position: relative;
+	}
+	.arch-overlay::after {
+		content: '';
+		position: absolute;
+		inset: 0;
+		background: linear-gradient(to bottom, rgba(0,0,0,0.3), rgba(0,0,0,0.7));
+	}
+}
+
+@keyframes fade-in {
+	from {
+		opacity: 0;
+		transform: translateY(4px);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+/* ─── Scrollbar ─── */
+::-webkit-scrollbar {
+	width: 6px;
+}
+::-webkit-scrollbar-track {
+	background: #F1F2F4;
+}
+::-webkit-scrollbar-thumb {
+	background: #CFC4C5;
+	border-radius: 0px !important;
+}
+::-webkit-scrollbar-thumb:hover {
+	background: #7E7576;
+}
+
+/* ─── Leaflet overrides ─── */
+.leaflet-container {
+	font-family: 'Inter', sans-serif !important;
+}
+.leaflet-popup-content-wrapper {
+	border-radius: 0px !important;
+	box-shadow: none !important;
+	border: 1px solid rgba(0,0,0,0.15) !important;
+}
+.leaflet-popup-tip {
+	box-shadow: none !important;
+}
+
+/* ─── Accessibility Settings ───
+   Driven by data-* attributes AccessibilityContext.jsx sets on <html>.
+   Scoped to the actual palette/typography this app uses (see
+   tailwind.config.js) rather than a generic theming system, since this is
+   a static-palette Tailwind app with no CSS custom properties to swap. */
+
+/* Larger text: scales the root font-size, which cascades through every
+   rem-based Tailwind text-* utility in the app for free. */
+html[data-font-scale="large"] {
+	font-size: 112.5%; /* 18px base */
+}
+html[data-font-scale="xlarge"] {
+	font-size: 125%; /* 20px base */
+}
+
+/* High contrast: pushes the mid/light grey text and border shades this app
+   actually uses toward pure black, and the light grey backgrounds toward
+   pure white. Deliberately leaves the already-dark surfaces (bg-neutral-
+   800/900/950, used for dark panel chrome with white text) untouched --
+   they're already high-contrast as-is. */
+html[data-contrast="high"] .text-neutral-300,
+html[data-contrast="high"] .text-neutral-400,
+html[data-contrast="high"] .text-neutral-500,
+html[data-contrast="high"] .text-neutral-600,
+html[data-contrast="high"] .text-neutral-700,
+html[data-contrast="high"] .text-neutral-800 {
+	color: #000000 !important;
+}
+html[data-contrast="high"] .border-neutral-100,
+html[data-contrast="high"] .border-neutral-200,
+html[data-contrast="high"] .border-neutral-300,
+html[data-contrast="high"] .border-neutral-400,
+html[data-contrast="high"] .border-neutral-700 {
+	border-color: #000000 !important;
+}
+html[data-contrast="high"] .bg-neutral-50,
+html[data-contrast="high"] .bg-neutral-100,
+html[data-contrast="high"] .bg-neutral-200 {
+	background-color: #ffffff !important;
+}
+html[data-contrast="high"] a {
+	text-decoration: underline !important;
+}
+
+/* Reduce motion: collapses every animation/transition to effectively
+   instant, same approach as the standard prefers-reduced-motion media
+   query, but opt-in via the in-app toggle regardless of OS setting. */
+html[data-reduce-motion="true"] *,
+html[data-reduce-motion="true"] *::before,
+html[data-reduce-motion="true"] *::after {
+	animation-duration: 0.001ms !important;
+	animation-iteration-count: 1 !important;
+	transition-duration: 0.001ms !important;
+	scroll-behavior: auto !important;
+}
+
+/* Loading spinners (border-ring + animate-spin) are functional feedback,
+   not decorative motion -- freezing one mid-rotation via the blanket rule
+   above doesn't make it calmer, it makes it look like a broken static "C"/
+   "U" shape frozen on screen, which reads as a stuck/broken UI rather than
+   "loading". More specific than the universal selector above, so this
+   wins despite both using !important. */
+html[data-reduce-motion="true"] .animate-spin {
+	animation-duration: 1s !important;
+	animation-iteration-count: infinite !important;
+}
+
+/* Dyslexia-friendly font: Atkinson Hyperlegible, designed by the Braille
+   Institute specifically for readability, applied app-wide in place of
+   Inter/Epilogue. */
+html[data-dyslexia-font="true"] body,
+html[data-dyslexia-font="true"] * {
+	font-family: 'Atkinson Hyperlegible', sans-serif !important;
+}

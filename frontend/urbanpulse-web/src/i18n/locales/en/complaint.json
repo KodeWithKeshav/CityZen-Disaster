@@ -1,0 +1,244 @@
+{
+  "steps": {
+    "classification": "CLASSIFICATION",
+    "evidence": "EVIDENCE",
+    "narrative": "NARRATIVE",
+    "geodata": "GEODATA",
+    "auditSubmit": "AUDIT & SUBMIT",
+    "stepOf": "STEP {{current}} OF {{total}}"
+  },
+  "categories": {
+    "pothole": {
+      "label": "POTHOLE",
+      "desc": "Asphalt rupture, crater, or severe road decay"
+    },
+    "fallen_tree": {
+      "label": "FALLEN TREE",
+      "desc": "Foliage or timber obstructing thoroughfare"
+    },
+    "garbage_dumping": {
+      "label": "GARBAGE DUMPING",
+      "desc": "Illegal municipal or commercial waste deposit"
+    },
+    "stray_cattle": {
+      "label": "STRAY CATTLE",
+      "desc": "Livestock impeding transit or vehicular corridors"
+    },
+    "fallen_electric_pole": {
+      "label": "FALLEN ELECTRIC POLE",
+      "desc": "Damaged pole, exposed wiring, or transformer failure"
+    },
+    "concrete_structure_damage": {
+      "label": "STRUCTURAL DAMAGE",
+      "desc": "Fissures, bridge wear, or pavement subsidence"
+    },
+    "road_waterlogging": {
+      "label": "ROAD WATERLOGGING",
+      "desc": "Stagnant monsoon or burst main runoff"
+    }
+  },
+  "privacyLevels": {
+    "exact": {
+      "label": "EXACT GPS",
+      "desc": "±5–10m survey coordinate precision"
+    },
+    "street": {
+      "label": "STREET LEVEL",
+      "desc": "±25m corridor precision"
+    },
+    "area": {
+      "label": "NEIGHBORHOOD",
+      "desc": "±150m ward radius approximation"
+    }
+  },
+  "languages": {
+    "en": "English",
+    "hi": "हिन्दी (Hindi)",
+    "ta": "தமிழ் (Tamil)",
+    "te": "తెలుగు (Telugu)",
+    "ml": "മലയാളം (Malayalam)",
+    "kn": "ಕನ್ನಡ (Kannada)"
+  },
+  "form": {
+    "titleLabel": "INCIDENT TITLE *",
+    "titlePlaceholder": "e.g. Deep crater near pedestrian crosswalk on Anna Salai",
+    "descriptionLabel": "DESCRIPTION NARRATIVE *",
+    "descriptionPlaceholder": "Detail the circumstances, exact location clues, hazard factors, and immediate risks (min 10 chars)...",
+    "voiceDictate": "VOICE DICTATE",
+    "recording": "RECORDING... (STOP)",
+    "transcribing": "TRANSCRIBING...",
+    "analyzing": "Analyzing narrative authenticity...",
+    "semanticParsingActive": "Natural language semantic parsing active",
+    "charsCount": "{{count}}/1000 CHARS",
+    "severityLabel": "ESTIMATED SEVERITY TIER",
+    "severityLow": "LOW — COSMETIC OR NON-BLOCKING",
+    "severityMedium": "MEDIUM — STANDARD DISPATCH PROTOCOL",
+    "severityHigh": "HIGH — POTENTIAL HAZARD OR TRAFFIC OBSTRUCTION",
+    "severityCritical": "CRITICAL — DIRECT THREAT TO LIFE OR MAIN CORRIDOR"
+  },
+  "authenticity": {
+    "mismatchTitle": "Semantic Inconsistency Detected",
+    "advisoryTitle": "Classification Advisory",
+    "reassignTo": "Reassign category to {{category}} →",
+    "canStillSubmit": "You can still submit — this will be queued for admin review.",
+    "mustFix": "This description must be edited or the category switched above before you can submit — it can't be submitted as-is.",
+    "titleMismatch": "Title doesn't seem to match the selected issue type — see the note below."
+  },
+  "actions": {
+    "back": "BACK",
+    "next": "NEXT",
+    "submit": "SUBMIT DISPATCH",
+    "submitting": "SUBMITTING..."
+  },
+  "voice": {
+    "listening": "Listening for voice dictation...",
+    "appended": "Voice transcription appended",
+    "notSupported": "Voice dictation is not supported by your browser.",
+    "micError": "Could not activate microphone",
+    "uploadError": "Could not reach the transcription service.",
+    "failed": "Speech recognition failed. Please try again or type your complaint."
+  },
+  "flow": {
+    "title": "Report an issue",
+    "subtitle": "Three quick steps. We'll handle the rest.",
+    "steps": {
+      "photo": "Photo",
+      "describe": "Describe",
+      "confirm": "Confirm"
+    },
+    "back": "Back",
+    "continue": "Continue",
+    "submit": "Send report",
+    "submitting": "Sending…",
+    "cat": {
+      "pothole": "Pothole",
+      "fallen_tree": "Fallen tree",
+      "garbage_dumping": "Garbage dumping",
+      "stray_cattle": "Stray cattle",
+      "fallen_electric_pole": "Fallen electric pole",
+      "concrete_structure_damage": "Structural damage",
+      "road_waterlogging": "Waterlogging"
+    },
+    "photo": {
+      "heading": "Show us the problem",
+      "hint": "Take a clear photo of the problem. We'll check it automatically.",
+      "take": "Take a photo",
+      "choose": "Choose from gallery",
+      "dropHint": "or drop an image here",
+      "uploading": "Uploading photo…",
+      "analyzing": "Checking your photo…",
+      "detected": "Looks like {{category}}",
+      "confirmQ": "Is that right?",
+      "yes": "Yes, that's it",
+      "change": "Pick a different issue",
+      "pickTitle": "What's the issue?",
+      "noIssue": "We couldn't spot a civic issue in this photo. Please try another one.",
+      "notInPhoto": "This photo doesn't seem to show {{category}}.",
+      "retake": "Retake photo",
+      "continueWithout": "Continue without a photo",
+      "noPhoto": "No photo? Report without one",
+      "confidence": "{{value}}% match",
+      "failed": "Photo check failed. Please try again.",
+      "tooLarge": "Image must be 10 MB or smaller.",
+      "notImage": "Please choose an image file.",
+      "verified": "Photo verified",
+      "tryAnother": "Try another photo"
+    },
+    "describe": {
+      "heading": "Tell us what's wrong",
+      "hint": "Speak in any language. We'll write it down for you.",
+      "tapToSpeak": "Tap to speak",
+      "listening": "Listening… tap to stop",
+      "transcribing": "Writing it down…",
+      "example": "\"Deep pothole near the bus stop, bikes keep slipping\"",
+      "review": "Here's what we heard. Fix anything that's off.",
+      "detectedLang": "Detected {{language}}",
+      "reRecord": "Record again",
+      "typeInstead": "Type instead",
+      "useVoice": "Use voice",
+      "placeholder": "Describe the problem, where exactly it is, and why it's a risk…",
+      "tooShort": "Add a little more detail (at least 10 characters).",
+      "checking": "Checking…",
+      "looksGood": "Looks good",
+      "flagged": "An official may review this first, but you can still send it.",
+      "blocked": "This doesn't read like a civic complaint. Please describe the issue.",
+      "suggest": "Sounds like {{category}}.",
+      "switch": "Switch",
+      "micDenied": "Microphone access was blocked. You can type instead.",
+      "noSpeech": "We couldn't hear anything. Try again a little closer to the mic.",
+      "inEnglish": "In English",
+      "translating": "Translating…",
+      "silentMic": "Your microphone isn't picking up any sound. Check that the right microphone is selected and not muted, then try again."
+    },
+    "confirm": {
+      "heading": "Confirm and send",
+      "hint": "We use your current location so every report is genuine.",
+      "locating": "Finding your location…",
+      "accuracy": "Accurate to about {{meters}} m",
+      "approximate": "Your location is approximate. For the most accurate report, send it from your phone at the spot.",
+      "retry": "Try again",
+      "locate": "Refresh location",
+      "locationDenied": "Location access is needed to report an issue. Allow it in your browser settings, then try again.",
+      "hideExact": "Hide my exact location",
+      "hideExactDesc": "Others only see the nearby street.",
+      "issue": "Issue",
+      "description": "Description",
+      "where": "Where",
+      "noPhoto": "No photo",
+      "needLocation": "Set the location to continue.",
+      "edit": "Edit",
+      "change": "Change",
+      "chooseIssue": "Choose the issue type",
+      "detected": "Detected from your photo",
+      "mismatchNote": "Your photo doesn't seem to show this, so an official may double-check it."
+    },
+    "duplicate": {
+      "title": "Already reported nearby",
+      "body": "Someone reported this {{distance}} m away. Add your vote so it gets fixed faster.",
+      "votes": "{{count}} votes",
+      "addVote": "Add my vote",
+      "different": "It's a different issue",
+      "voted": "Thanks! Your vote was added.",
+      "alreadyVoted": "You've already supported this report.",
+      "failed": "Couldn't add your vote. Please try again."
+    },
+    "success": {
+      "title": "Report sent",
+      "body": "Thank you for helping your city.",
+      "voteTitle": "Vote added",
+      "voteBody": "This issue was already reported, so we counted your support instead.",
+      "priority": "Priority",
+      "score": "Score {{score}}/100",
+      "track": "Track my reports",
+      "another": "Report another issue"
+    },
+    "levels": {
+      "critical": "Critical",
+      "high": "High",
+      "medium": "Medium",
+      "low": "Low",
+      "minimal": "Minimal"
+    },
+    "integrity": {
+      "title": "We couldn't verify this report",
+      "subtitle": "To keep reports genuine, please fix the following and try again.",
+      "retry": "Check again",
+      "reload": "Reload page",
+      "vpn": {
+        "title": "Turn off your VPN",
+        "body": "Reports must come from your real connection. Switch off any VPN, proxy or private relay, then check again."
+      },
+      "timezone": {
+        "title": "Your time zone doesn't match your location",
+        "body": "Set your device's date and time to update automatically, and turn off any location-changing tools."
+      },
+      "tampered": {
+        "title": "Location is being changed",
+        "body": "A browser extension or tool seems to be altering your location. Turn it off, reload the page and try again."
+      }
+    },
+    "titleNear": "{{category}} near {{place}}",
+    "submitFailed": "Couldn't send your report. Please try again.",
+    "close": "Close"
+  }
+}

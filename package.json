@@ -1,0 +1,21 @@
+{
+  "name": "cityzen",
+  "version": "1.0.0",
+  "private": true,
+  "description": "CityZen - Intelligent Civic Engagement & Incident Resolution Platform Monorepo",
+  "workspaces": [
+    "backend",
+    "frontend/urbanpulse-web",
+    "frontend/app"
+  ],
+  "scripts": {
+    "start:backend": "npm --prefix backend start",
+    "dev:backend": "npm --prefix backend run dev",
+    "dev:web": "npm --prefix frontend/urbanpulse-web dev",
+    "build:web": "npm --prefix frontend/urbanpulse-web build",
+    "start:mobile": "npm --prefix frontend/app start",
+    "start": "./start.sh"
+  },
+  "author": "KodeWithKeshav",
+  "license": "MIT"
+}

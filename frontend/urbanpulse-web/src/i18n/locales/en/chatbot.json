@@ -1,0 +1,158 @@
+{
+  "title": "Civic Intelligence Agent",
+  "activeProtocol": "ACTIVE PROTOCOL",
+  "subtitle": "Natural Language Urban Guidance Terminal",
+  "sessionVerified": "SESSION VERIFIED · 256-BIT",
+  "greeting": "CITYZEN CIVIC AGENT ONLINE. I provide automated guidance on municipal codes, incident dispatch parameters, telemetry validation, and government workflows. Enter your inquiry below.",
+  "citizenQuery": "CITIZEN QUERY",
+  "botResponse": "MUNICIPAL NEURAL RESPONSE",
+  "deliberating": "SYSTEM DELIBERATING",
+  "queryingKnowledgeGraph": "Querying civic neural knowledge graph...",
+  "suggestedInquiries": "SUGGESTED DISPATCH INQUIRIES:",
+  "followUpInquiries": "FOLLOW-UP INQUIRIES:",
+  "inputPlaceholder": "Type your inquiry for the civic intelligence agent...",
+  "transmit": "TRANSMIT",
+  "errorReply": "TELECOMMUNICATION PROTOCOL ERROR: Neural agent temporarily unresponsive.",
+  "suggestions": {
+    "emergency": "How do I submit an emergency road obstruction report?",
+    "timeline": "What is the standard municipal resolution timeline?",
+    "authenticity": "How is my report authenticity score determined?",
+    "expedited": "What categories qualify for expedited municipal dispatch?"
+  },
+  "mobile": {
+    "title": "CityZen Assistant",
+    "greeting": "Hello! I'm your CityZen Assistant. I can help you with:\n\n• How to submit complaints\n• Understanding civic issues\n• App features and navigation\n• Troubleshooting problems\n• Learning about voting and priorities\n\nWhat would you like to know?",
+    "thinking": "Thinking...",
+    "alwaysHereToHelp": "Always here to help",
+    "inputPlaceholder": "Ask me about the app or civic issues..."
+  },
+  "floating": {
+    "welcome": "👋 Hi! I'm your CityZen AI Assistant. Ask me anything about reporting civic issues, navigating the app, or tracking your complaints!",
+    "title": "CityZen AI",
+    "subtitle": "Civic Intelligence Assistant",
+    "clearChat": "Clear chat",
+    "goTo": "Go to",
+    "takeMeThere": "Take me there",
+    "aiGenerated": "✦ AI generated",
+    "aiNav": "✦ AI + Navigation",
+    "askAnything": "Ask anything…",
+    "fallbackError": "I couldn't process that. Please try again.",
+    "connectionError": "⚠️ Unable to reach the AI. Please check your connection and try again.",
+    "tooltip": "CityZen AI Assistant",
+    "navigateTo": "Navigate to",
+    "goNow": "Go now"
+  },
+  "sources": {
+    "knowledge_base": "Knowledge Base",
+    "knowledge_base_fallback": "KB Fallback",
+    "groq": "Groq AI",
+    "groq_tool": "AI + Navigate"
+  },
+  "assistant": {
+    "title": "CityZen Assistant",
+    "status": "Here to help",
+    "welcome": "Hi! I'm your CityZen assistant. I can walk you through **reporting an issue**, show you **issues near you**, or explain how things work.",
+    "placeholder": "Ask about reporting or your city…",
+    "send": "Send",
+    "voice": "Speak",
+    "listen": "Listen",
+    "stop": "Stop",
+    "listening": "Listening…",
+    "transcribing": "Writing it down…",
+    "noSpeech": "Couldn't hear you. Try again a little closer to the mic.",
+    "voiceError": "Voice input didn't work. Please type instead.",
+    "newChat": "New chat",
+    "fullView": "Open full view",
+    "close": "Close",
+    "guidedTour": "Guided tour",
+    "startGuide": "Start guide",
+    "openPage": "Open {{page}}",
+    "emptyTitle": "How can I help?",
+    "emptyBody": "Ask me anything about reporting and tracking civic issues in your city.",
+    "suggestions": {
+      "report": "How do I report an issue?",
+      "nearby": "Show me issues near me",
+      "after": "What happens after I report?",
+      "priority": "How is priority decided?"
+    },
+    "tour": {
+      "stepOf": "Step {{current}} of {{total}}",
+      "next": "Next",
+      "back": "Back",
+      "done": "Done",
+      "skip": "Skip",
+      "end": "End guide",
+      "mute": "Mute voice",
+      "unmute": "Turn voice on"
+    },
+    "silentMic": "Your microphone isn't picking up any sound. Check that the right microphone is selected and not muted, then try again."
+  },
+  "tour": {
+    "report_issue": {
+      "intro": {
+        "title": "Report an issue in three steps",
+        "body": "Photo, describe, confirm. I'll guide you through each one."
+      },
+      "photo": {
+        "title": "Take a photo",
+        "body": "Tap Take a photo, or choose one from your gallery. We'll check it automatically, and if it shows a civic issue you'll see a tick and move on."
+      },
+      "voice": {
+        "title": "Speak your report",
+        "body": "Tap the microphone and describe the problem in your own language. Tap it again when you're done.",
+        "wait": "Add a photo, and I'll continue once it has been checked."
+      },
+      "review": {
+        "title": "Check the text",
+        "body": "Here's what we heard. Fix anything that's wrong, then tap Continue.",
+        "wait": "Record your description, and I'll continue when the text appears."
+      },
+      "location": {
+        "title": "Confirm the location",
+        "body": "Your location comes from your device's GPS. Check that the pin is in the right place.",
+        "wait": "Tap Continue, and I'll show you the last step."
+      },
+      "category": {
+        "title": "Check the issue type",
+        "body": "We detected the issue type from your photo. If it is wrong, tap Change and pick the right one.",
+        "wait": "Tap Continue, and I'll show you the next step."
+      },
+      "send": {
+        "title": "Send your report",
+        "body": "Check the summary, then tap Send report. You'll see its priority straight away."
+      },
+      "done": {
+        "title": "You're all set",
+        "body": "That is everything. Your report goes straight to the right department."
+      }
+    },
+    "nearby_issues": {
+      "modes": {
+        "title": "Pins or heatmap",
+        "body": "Tap this button to switch between pins and a heatmap that shows where issues cluster."
+      },
+      "filters": {
+        "title": "Filter by status",
+        "body": "Show only issues that are received, in progress or completed."
+      },
+      "map": {
+        "title": "Tap a pin",
+        "body": "Each pin is a report. Tap one to highlight it in the cards below."
+      },
+      "details": {
+        "title": "Open a report",
+        "body": "Swipe through the cards and tap one to open the full report.",
+        "wait": "Switch to pins to see the report cards."
+      },
+      "detail": {
+        "title": "Everything about the issue",
+        "body": "Here you can see the photo, priority, location and every status update. You can also vote for it.",
+        "wait": "Tap Details to open the full report."
+      },
+      "done": {
+        "title": "That's it",
+        "body": "You can now find and follow issues near you."
+      }
+    }
+  }
+}

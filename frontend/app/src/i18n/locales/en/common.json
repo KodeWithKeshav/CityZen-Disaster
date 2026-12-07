@@ -1,0 +1,160 @@
+{
+  "nav": {
+    "citizen": {
+      "dashboard": "Dashboard",
+      "feed": "Civic Feed",
+      "map": "Spatial Map",
+      "reports": "My Reports",
+      "chatbot": "AI Assistant",
+      "feedback": "Feedback",
+      "transparency": "Transparency",
+      "portalLabel": "INSTITUTIONAL PORTAL",
+      "newReport": "NEW REPORT",
+      "signOut": "Sign Out"
+    },
+    "admin": {
+      "dashboard": "Dashboard",
+      "complaints": "All Complaints",
+      "priority": "Priority Queue",
+      "map": "Complaint Map",
+      "citizens": "Citizens",
+      "consoleLabel": "ADMIN CONSOLE",
+      "settings": "Settings",
+      "signOut": "Sign Out"
+    },
+    "search": "Search..."
+  },
+  "language": {
+    "label": "Language",
+    "translating": "Translating..."
+  },
+  "priority": {
+    "critical": "CRITICAL",
+    "elevated": "ELEVATED",
+    "moderate": "MODERATE",
+    "routine": "ROUTINE",
+    "na": "N/A",
+    "low": "LOW",
+    "medium": "MEDIUM",
+    "high": "HIGH"
+  },
+  "statusFilters": {
+    "all": "ALL",
+    "pending": "PENDING",
+    "in_progress": "IN PROGRESS",
+    "resolved": "RESOLVED",
+    "rejected": "REJECTED"
+  },
+  "popovers": {
+    "updatesTitle": "Updates",
+    "updatesDesc": "Track status changes and updates on your submitted complaints.",
+    "notificationsTitle": "Notifications",
+    "notificationsDesc": "Review high-priority civic reports in the triage queue.",
+    "helpTitle": "Admin Console Help",
+    "helpPriorityDesc": "Triage incidents by AI severity index.",
+    "helpComplaintsDesc": "Filter, inspect, and update dispatch status.",
+    "helpMapDesc": "Inspect spatial density across wards.",
+    "account": "Account",
+    "close": "Close",
+    "openNav": "Open navigation",
+    "closeNav": "Close navigation"
+  },
+  "bulletins": {
+    "b1Title": "Municipal Water Main Maintenance Scheduled for Ward 7",
+    "b1Source": "Municipal Works Dept",
+    "b1Time": "2 hours ago",
+    "b1Tag": "INFRASTRUCTURE",
+    "b2Title": "Monsoon Preparedness: Storm Drain Desilting in Progress",
+    "b2Source": "City Corporation",
+    "b2Time": "5 hours ago",
+    "b2Tag": "DRAINAGE",
+    "b3Title": "Road Surface Restoration on South Avenue Commencing Monday",
+    "b3Source": "Urban Roads Bureau",
+    "b3Time": "Yesterday",
+    "b3Tag": "ROADWORK"
+  },
+  "mobileNav": {
+    "home": "Home",
+    "map": "Map",
+    "report": "Report",
+    "alerts": "Alerts",
+    "profile": "Profile",
+    "feed": "Feed",
+    "chatbot": "AI Chat",
+    "transparency": "Transparency",
+    "feedback": "Feedback",
+    "reports": "My Reports",
+    "back": "Back",
+    "ok": "OK",
+    "cancel": "Cancel",
+    "settings": "Settings",
+    "error": "Error",
+    "loading": "Loading...",
+    "retry": "Retry",
+    "save": "Save",
+    "refresh": "Refresh",
+    "search": "Search",
+    "all": "All",
+    "general": "General",
+    "na": "N/A",
+    "votes": "Votes",
+    "selectLanguage": "Select Language",
+    "unknown": "Unknown"
+  },
+  "weather": {
+    "title": "Local Weather",
+    "humidity": "Humidity",
+    "wind": "Wind",
+    "feelsLike": "Feels like",
+    "unavailable": "Weather unavailable"
+  },
+  "buttons": {
+    "cancel": "Cancel",
+    "close": "Close",
+    "continue": "Continue",
+    "delete": "Delete",
+    "logout": "Logout",
+    "ok": "OK",
+    "retry": "Retry",
+    "signOut": "Sign Out",
+    "success": "Success",
+    "viewAll": "View All"
+  },
+  "common": {
+    "unknown": "Unknown"
+  },
+  "status": {
+    "inProgress": "In Progress",
+    "pending": "Pending",
+    "resolved": "Resolved"
+  },
+  "languages": {
+    "en": "English"
+  },
+  "accessibility": {
+    "title": "Accessibility",
+    "subtitle": "These preferences are saved on this device and apply across the app.",
+    "reset": "Reset to defaults",
+    "contrast": {
+      "label": "Contrast",
+      "desc": "Increase text and border contrast against the background.",
+      "normal": "Normal",
+      "high": "High"
+    },
+    "fontScale": {
+      "label": "Text Size",
+      "desc": "Scale up text size throughout the app.",
+      "normal": "Normal",
+      "large": "Large",
+      "xlarge": "Extra Large"
+    },
+    "reduceMotion": {
+      "label": "Reduce Motion",
+      "desc": "Minimize animations and transitions."
+    },
+    "dyslexiaFont": {
+      "label": "Dyslexia-Friendly Font",
+      "desc": "Switch to Atkinson Hyperlegible, a font designed for readability."
+    }
+  }
+}

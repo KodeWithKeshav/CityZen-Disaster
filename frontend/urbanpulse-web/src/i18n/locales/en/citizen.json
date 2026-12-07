@@ -1,0 +1,395 @@
+{
+  "dashboard": {
+    "greeting": "Hello, {{name}}.",
+    "defaultName": "Citizen",
+    "tagline": "Making our city better, one report at a time.",
+    "statPending": "PENDING",
+    "statResolved": "RESOLVED",
+    "statTotalImpact": "TOTAL IMPACT",
+    "quickActions": "QUICK ACTIONS",
+    "actions": {
+      "newReport": {
+        "sub": "Submit environmental concern"
+      },
+      "feed": {
+        "sub": "Browse all complaints"
+      },
+      "map": {
+        "sub": "View area status"
+      },
+      "reports": {
+        "sub": "Track your submissions"
+      },
+      "chatbot": {
+        "sub": "Get help from AI"
+      },
+      "feedback": {
+        "sub": "Rate our service"
+      },
+      "transparency": {
+        "sub": "Government metrics"
+      }
+    }
+  },
+  "feedback": {
+    "ratingRequired": "Please assign an evaluation score",
+    "messageRequired": "Please enter evaluative remarks",
+    "recorded": "Civic feedback recorded",
+    "submissionFailed": "Submission failed",
+    "successTitle": "Civic Evaluation Recorded",
+    "successDesc": "Your structured input has been logged into the municipal quality assurance registry to evaluate dispatch turnaround and platform reliability.",
+    "submitAdditional": "SUBMIT ADDITIONAL REMARKS",
+    "breadcrumbOversight": "CITIZEN OVERSIGHT",
+    "breadcrumbTelemetry": "PLATFORM TELEMETRY",
+    "breadcrumbFeedback": "FEEDBACK",
+    "title": "Municipal Feedback Protocol",
+    "subtitle": "Provide structured appraisals regarding platform operations, response cadence, and field team conduct.",
+    "scoreLabel": "OVERALL SERVICE SATISFACTION SCORE *",
+    "ratingLabels": [
+      "",
+      "1/5 — INADEQUATE",
+      "2/5 — DEFICIENT",
+      "3/5 — ACCEPTABLE",
+      "4/5 — SATISFACTORY",
+      "5/5 — EXEMPLARY"
+    ],
+    "focusVector": "FOCUS VECTOR",
+    "selectDomain": "SELECT AUDIT DOMAIN (OPTIONAL)",
+    "domainUsability": "INTERFACE NAVIGATION & ACCESSIBILITY",
+    "domainProcess": "INCIDENT INTAKE PROTOCOL",
+    "domainResponseTime": "DISPATCH & FIELD RESPONSE CADENCE",
+    "domainGeneral": "GENERAL MUNICIPAL REMARKS",
+    "remarksLabel": "SPECIFIC REMARKS & RECOMMENDATIONS *",
+    "remarksPlaceholder": "Detail your observations regarding system usability, dispatcher clarity, or resolution speed...",
+    "charsCount": "{{count}}/500 CHARACTERS",
+    "recording": "RECORDING EVALUATION...",
+    "submit": "SUBMIT EVALUATION LEDGER →",
+    "complaintRequired": "Please select an incident report to evaluate",
+    "relatedDossier": "RELATED INCIDENT DOSSIER *",
+    "selectReport": "SELECT AN INCIDENT REPORT",
+    "incidentReportFallback": "Incident Report",
+    "complaintIdPlaceholder": "Enter Complaint ID (file a report first if none exist)"
+  },
+  "personalReports": {
+    "loadFailed": "Failed to load your reports",
+    "breadcrumbRegistry": "CITIZEN REGISTRY",
+    "breadcrumbSubmissions": "SUBMISSIONS",
+    "breadcrumbDossiers": "MY DOSSIERS",
+    "title": "Personal Reports",
+    "subtitle": "Archival history of civic dispatches filed under your authenticated credentials.",
+    "newDispatch": "NEW DISPATCH",
+    "totalRecords": "TOTAL: {{count}} RECORD(S)",
+    "noReportsTitle": "No Reports On File",
+    "noReportsAll": "You have not submitted any civic incident reports yet.",
+    "noReportsFiltered": "No reports match the status \"{{status}}\".",
+    "fileFirstIncident": "FILE FIRST INCIDENT",
+    "untitledIncident": "Untitled Incident",
+    "viewDossier": "VIEW DOSSIER"
+  },
+  "transparency": {
+    "loadFailed": "Failed to load transparency telemetry",
+    "compiling": "COMPILING OPEN AUDIT REGISTRY...",
+    "breadcrumbPublic": "PUBLIC RECORD",
+    "breadcrumbAudit": "MUNICIPAL AUDIT",
+    "breadcrumbAccountability": "OPEN ACCOUNTABILITY",
+    "title": "Transparency & Governance Ledger",
+    "subtitle": "Real-time municipal performance metrics, resolution velocity, and public expenditure oversight.",
+    "stats": {
+      "totalDispatches": {
+        "label": "TOTAL LOGGED DISPATCHES",
+        "sub": "Cumulative intake"
+      },
+      "resolvedAudited": {
+        "label": "RESOLVED & AUDITED",
+        "sub": "Verified completed"
+      },
+      "pendingAction": {
+        "label": "PENDING ACTION",
+        "sub": "In triage queue"
+      },
+      "resolutionRate": {
+        "label": "RESOLUTION RATE",
+        "sub": "Efficiency baseline"
+      }
+    },
+    "statusDistribution": "DISPATCH STATUS DISTRIBUTION",
+    "proportionalAudit": "PROPORTIONAL AUDIT",
+    "noIncidentData": "NO INCIDENT DATA TO AUDIT",
+    "byTaxonomy": "INCIDENTS BY TAXONOMY",
+    "frequencyAnalysis": "FREQUENCY ANALYSIS",
+    "incidents": "INCIDENTS",
+    "noTaxonomyData": "NO TAXONOMY DATA REGISTERED",
+    "avgVelocity": "AVERAGE RESOLUTION VELOCITY",
+    "daysMean": "{{days}} DAYS MEAN",
+    "daysLabel": "{{days}} DAYS",
+    "turnaroundDesc": "Turnaround duration from verified civic intake to field verification sign-off.",
+    "slaCompliance": "SLA COMPLIANCE:"
+  },
+  "feed": {
+    "loadFailed": "Failed to load civic feed",
+    "voteRecorded": "Vote recorded",
+    "voteFailed": "Vote failed",
+    "untitledIncident": "Untitled Civic Incident",
+    "recently": "Recently",
+    "verifiedCitizen": "Verified Citizen",
+    "detailsArrow": "Details →",
+    "priority": "PRIORITY:",
+    "breadcrumbAudit": "URBAN AUDIT",
+    "breadcrumbPublic": "PUBLIC RECORD",
+    "breadcrumbFeed": "FEED",
+    "title": "Civic Incident Ledger",
+    "subtitle": "Verified citizen reports, active municipal incidents, and proximity dispatch status.",
+    "municipalBulletins": "MUNICIPAL BULLETINS",
+    "refreshTooltip": "Refresh Ledger",
+    "fileReport": "+ FILE REPORT",
+    "bulletinsHeader": "OFFICIAL CIVIC DISPATCHES & ADVISORIES",
+    "liveFeed": "LIVE FEED",
+    "issuedBy": "Issued by: {{source}}",
+    "searchPlaceholder": "Search by keywords, street, or description...",
+    "statusAll": "ALL STATUSES",
+    "radius3km": "RADIUS: 3 KM",
+    "radius10km": "RADIUS: 10 KM",
+    "anyDistance": "ANY DISTANCE",
+    "categoryAll": "ALL CATEGORIES",
+    "showingIncidents": "SHOWING {{count}} INCIDENT{{plural}}",
+    "withinRadius": " WITHIN {{radius}}",
+    "geolocationActive": "GEOLOCATION ACTIVE",
+    "cityWideDispatch": "CITY-WIDE DISPATCH",
+    "noIncidentsTitle": "No Incidents Found",
+    "noIncidentsDesc": "No complaints match the selected filter criteria or geographic radius.",
+    "resetFilters": "RESET FILTERS",
+    "fileReportPlain": "FILE REPORT"
+  },
+  "complaintDetail": {
+    "loadFailed": "Failed to load incident dispatch detail",
+    "voteRemoved": "Vote removed",
+    "voteLogged": "Civic concurrence vote logged",
+    "votingUnavailable": "Voting unavailable",
+    "reopen": "REOPEN",
+    "reopening": "REOPENING...",
+    "reopened": "Complaint reopened for further action",
+    "reopenFailed": "Failed to reopen complaint",
+    "linkCopied": "Incident link copied to clipboard",
+    "notFoundTitle": "Record Not Found",
+    "notFoundDesc": "The requested dispatch record could not be retrieved from the municipal registry.",
+    "returnToLedger": "Return to Ledger",
+    "backToLedger": "BACK TO INCIDENT LEDGER",
+    "share": "SHARE",
+    "concurred": "CONCURRED",
+    "concur": "CONCUR",
+    "recordId": "RECORD ID: #{{id}}",
+    "defaultTitle": "Civic Infrastructure Incident",
+    "registeredBy": "REGISTERED BY",
+    "category": "CATEGORY",
+    "unassigned": "Unassigned",
+    "severityLevel": "SEVERITY LEVEL",
+    "priorityScore": "PRIORITY SCORE",
+    "recordTimestamp": "RECORD TIMESTAMP",
+    "undated": "UNDATED",
+    "geoReference": "GEOSPATIAL REFERENCE",
+    "noAddress": "Municipal Zone Address Not Specified",
+    "gps": "GPS: {{lat}}, {{lon}}",
+    "statementHeader": "CITIZEN STATEMENT & FIELD NOTES",
+    "photoEvidence": "PHOTOGRAPHIC EVIDENCE ATTACHED",
+    "explainAi": "EXPLAIN AI (SAM-3)",
+    "neuralAnalysisTitle": "Automated Neural Analysis & Verification",
+    "sentiment": "SENTIMENT",
+    "urgencyRating": "URGENCY RATING",
+    "detectedClass": "DETECTED CLASS",
+    "corroborated": "CORROBORATED",
+    "affirmative": "AFFIRMATIVE",
+    "suspicious": "SUSPICIOUS",
+    "synthesis": "SYNTHESIS:",
+    "timelineTitle": "Remediation Sequence & Dispatch Timeline",
+    "timelineEmpty": "Initial dispatch logged. Queue assignment pending dispatcher review.",
+    "priorityVectorTitle": "Algorithmic Priority Vector Analysis",
+    "ahpWeighting": "AHP MULTI-CRITERIA WEIGHTING",
+    "infraImpact": "INFRASTRUCTURE IMPACT",
+    "emergencyRoutes": "Emergency access routes",
+    "modelConfidence": "MODEL CONFIDENCE",
+    "visualVerification": "Visual verification",
+    "severityUrgency": "SEVERITY / URGENCY",
+    "sentimentModel": "Citizen sentiment model",
+    "communityVotes": "COMMUNITY VOTES",
+    "votesCount": "{{count}} VOTES",
+    "crowdVerification": "Civic crowd verification"
+  },
+  "complaintMap": {
+    "loadFailed": "Failed to load spatial map telemetry",
+    "telemetryLabel": "GEOSPATIAL INCIDENT TELEMETRY",
+    "title": "Spatial Density Map",
+    "trackingDesc": "Tracking {{count}} localized civic incidents. Click any coordinate on the map to audit surrounding 2km zone.",
+    "heatmapMode": "HEATMAP DENSITY",
+    "pinsMode": "PIN VECTORS",
+    "totalTelemetry": "TOTAL TELEMETRY",
+    "resolvedIncidents": "RESOLVED INCIDENTS",
+    "resolutionEfficiency": "RESOLUTION EFFICIENCY",
+    "statusLabel": "Status:",
+    "timeLabel": "Time:",
+    "timeAll": "All Time",
+    "time30": "30D",
+    "time90": "90D",
+    "time365": "1Y",
+    "initializing": "INITIALIZING SPATIAL RASTER...",
+    "scoreBadge": "{{label}} (SCORE: {{score}})",
+    "localCoordinate": "Local coordinate",
+    "explainAi": "EXPLAIN AI (SAM-3)",
+    "dossierArrow": "DOSSIER →",
+    "auditPerimeter": "Audit Perimeter",
+    "zoneCount": "{{count}} incident(s) within 2.0 km radius",
+    "noZoneIncidents": "NO CONCURRENT INCIDENTS LOCATED IN THIS VICINITY.",
+    "coordinateRegistered": "Coordinate registered",
+    "viewDetails": "VIEW DETAILS"
+  },
+  "settings": {
+    "title": "Settings",
+    "subtitle": "Manage your profile, password, and accessibility preferences.",
+    "tabs": {
+      "profile": "Profile",
+      "password": "Password",
+      "accessibility": "Accessibility",
+      "danger": "Danger Zone"
+    },
+    "fullName": "Full Name",
+    "phoneNumber": "Phone Number",
+    "address": "Address",
+    "saving": "Saving...",
+    "saveChanges": "Save Changes",
+    "currentPassword": "Current Password",
+    "newPassword": "New Password",
+    "confirmPassword": "Confirm New Password",
+    "changePassword": "Change Password",
+    "profileUpdated": "Profile updated successfully",
+    "passwordUpdated": "Password updated successfully",
+    "updateFailed": "Update failed",
+    "passwordMismatch": "New password and confirmation do not match",
+    "deleteAccount": "Delete Account",
+    "deleteAccountDesc": "This permanently deletes your account and all of your complaints. This cannot be undone.",
+    "enterPasswordToConfirm": "Enter your password to confirm",
+    "confirmDeleteAccount": "Confirm Delete Account",
+    "passwordRequired": "Password is required to confirm deletion",
+    "accountDeleted": "Your account has been deleted",
+    "deleteFailed": "Failed to delete account"
+  },
+  "home": {
+    "greeting": {
+      "morning": "Good morning",
+      "afternoon": "Good afternoon",
+      "evening": "Good evening"
+    },
+    "heroTitle": "Spotted a problem?",
+    "heroBody": "Report it in under a minute.",
+    "yourReports": "Your reports",
+    "pending": "In progress",
+    "resolved": "Resolved",
+    "total": "Total",
+    "explore": "Explore",
+    "nearby": {
+      "title": "Issues near you",
+      "sub": "See what's happening around you"
+    },
+    "feed": {
+      "title": "Community feed",
+      "sub": "Recent reports from your area"
+    },
+    "reports": {
+      "title": "My reports",
+      "sub": "Track the status of your reports"
+    },
+    "assistant": {
+      "title": "Ask the assistant",
+      "sub": "Get help with anything in CityZen"
+    },
+    "search": "Search issues or places",
+    "heroLine2": "Report it in a minute",
+    "heroLink": "It's quick",
+    "actions": {
+      "report": "Report an issue",
+      "nearby": "Issues near me",
+      "reports": "My reports",
+      "assistant": "Ask assistant"
+    },
+    "recentTitle": "Recent in your city",
+    "seeAll": "See all",
+    "byType": "Report by type",
+    "noRecent": "No reports yet. Be the first!",
+    "getStarted": "Get started with CityZen",
+    "guidesTitle": "Helpful guides",
+    "viewAll": "View all",
+    "guides": {
+      "report": {
+        "title": "How to report an issue",
+        "tag": "Getting started",
+        "question": "How do I report an issue?"
+      },
+      "after": {
+        "title": "What happens after you report",
+        "tag": "Tracking",
+        "question": "What happens after I report?"
+      },
+      "priority": {
+        "title": "How priority is decided",
+        "tag": "Priority",
+        "question": "How is priority decided?"
+      },
+      "emergency": {
+        "title": "What to do in an emergency",
+        "tag": "Safety",
+        "question": "What should I do in an emergency?"
+      }
+    }
+  },
+  "simple": {
+    "myReports": "My reports",
+    "searchReports": "Search by title, place or ID",
+    "searchMap": "Search issues or places",
+    "clear": "Clear",
+    "filterLabel": "Filter by status",
+    "filters": {
+      "all": "All",
+      "pending": "Received",
+      "in_progress": "In progress",
+      "resolved": "Completed",
+      "rejected": "Closed"
+    },
+    "status": {
+      "pending": "Received",
+      "in_progress": "In progress",
+      "resolved": "Completed",
+      "rejected": "Closed"
+    },
+    "emptyTitle": "No reports yet",
+    "emptyHint": "When you report an issue, it will show up here.",
+    "noMatch": "Nothing matches your search.",
+    "untitled": "Untitled report",
+    "noAddress": "Location not available",
+    "loadingMap": "Loading map…",
+    "noneOnMap": "No issues to show here.",
+    "nearMe": "Show my location",
+    "locationUnavailable": "We couldn't get your location.",
+    "showHeatmap": "Show heatmap",
+    "showPins": "Show pins",
+    "back": "Back",
+    "share": "Copy link",
+    "openInMaps": "Open in Maps",
+    "reportedOn": "Reported {{date}}",
+    "support": "Support this report",
+    "supported": "You support this",
+    "supporters": "People supporting",
+    "reopen": "Reopen",
+    "photo": "Photo of the issue",
+    "explainPhoto": "How AI read this photo",
+    "description": "Description",
+    "updates": "Updates",
+    "reportReceived": "Report received",
+    "updatesEmpty": "A team will review your report soon.",
+    "moreDetails": "More details",
+    "priority": "Priority",
+    "photoCheck": "Photo check",
+    "photoOk": "Looks genuine",
+    "photoDoubt": "Needs review",
+    "notFound": "We couldn't find this report",
+    "notFoundHint": "It may have been removed.",
+    "goBack": "Go back"
+  }
+}

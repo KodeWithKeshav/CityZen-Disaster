@@ -117,6 +117,31 @@ export default function ReportDamageScreen({ navigation }) {
             {result.isNewIncident ? 'This created a new tracked incident.' : 'This corroborates an existing tracked incident -- thank you.'}
           </Text>
           <View style={{ marginBottom: 20 }}><EvidenceStateBadge state={result.observation?.evidence_state} size="lg" /></View>
+          {(result.multiHazardIntel?.compoundCascades?.cascades?.length > 0 ||
+            result.multiHazardIntel?.landslideWashout?.responderSafetyWarning ||
+            result.multiHazardIntel?.seismicRisk?.secondaryCollapseRisk) && (
+            <View style={{ width: '100%', backgroundColor: '#FFF1F2', borderColor: '#FECDD3', borderWidth: 1, borderRadius: 12, padding: 12, marginBottom: 16 }}>
+              <Text style={{ fontSize: 11, fontWeight: '700', color: '#881337', textTransform: 'uppercase', marginBottom: 4 }}>
+                Immediate Safety Advisory
+              </Text>
+              {(result.multiHazardIntel?.compoundCascades?.cascades || []).slice(0, 2).map((c, idx) => (
+                <Text key={idx} style={{ fontSize: 12, color: '#881337', lineHeight: 17, marginBottom: 4 }}>
+                  {c.title}: {c.basis}
+                </Text>
+              ))}
+              {result.multiHazardIntel?.seismicRisk?.secondaryCollapseRisk && (
+                <Text style={{ fontSize: 12, color: '#881337', lineHeight: 17, marginBottom: 4 }}>
+                  Aftershock Collapse Warning: {result.multiHazardIntel.seismicRisk.basis}
+                </Text>
+              )}
+              {result.multiHazardIntel?.landslideWashout?.responderSafetyWarning && (
+                <Text style={{ fontSize: 12, color: '#881337', lineHeight: 17 }}>
+                  {result.multiHazardIntel.landslideWashout.mode === 'pavement_washout' ? 'Pavement Washout: ' : 'Slope Instability: '}
+                  {result.multiHazardIntel.landslideWashout.advisory}
+                </Text>
+              )}
+            </View>
+          )}
           <TouchableOpacity style={styles.primaryButton} onPress={() => navigation.navigate('CitizenDashboard')}>
             <Text style={styles.primaryButtonText}>Done</Text>
           </TouchableOpacity>

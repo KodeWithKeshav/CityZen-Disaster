@@ -18,17 +18,20 @@ const BLUE = '#0071E3';
 export default function SituationRoomDashboardScreen({ navigation }) {
   const [stats, setStats] = useState(null);
   const [recentIncidents, setRecentIncidents] = useState([]);
+  const [intelSummary, setIntelSummary] = useState(null);
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
 
   const load = useCallback(async () => {
     try {
-      const [statsRes, incidentsRes] = await Promise.all([
+      const [statsRes, incidentsRes, intelRes] = await Promise.all([
         makeApiCall(apiClient.disaster.stats),
         makeApiCall(`${apiClient.disaster.incidents}?limit=6`),
+        makeApiCall(apiClient.disaster.intelSummary).catch(() => null),
       ]);
       if (statsRes?.success) setStats(statsRes);
       if (incidentsRes?.success) setRecentIncidents(incidentsRes.incidents || []);
+      if (intelRes?.success) setIntelSummary(intelRes);
     } catch {
       Alert.alert('Error', 'Failed to load Situation Room data.');
     } finally {
@@ -71,6 +74,11 @@ export default function SituationRoomDashboardScreen({ navigation }) {
       <View style={styles.quickLinks}>
         <QuickLink icon="map-outline" label="Incident Map" onPress={() => navigation.navigate('AdminComplaintMap')} />
         <QuickLink icon="alert-circle-outline" label="Priority Queue" onPress={() => navigation.navigate('PriorityQueue')} />
+        <QuickLink
+          icon="shield-half-outline"
+          label={`Multi-Hazard Intel (${intelSummary?.counts?.darkZones ?? 0} dark · ${intelSummary?.counts?.activeCascades ?? 0} cascades)`}
+          onPress={() => navigation.navigate('MultiHazardIntel', { destinationRouteName: 'ComplaintDetails' })}
+        />
         <QuickLink icon="notifications-outline" label="Alerts" onPress={() => navigation.navigate('DisasterAlerts')} />
       </View>
 

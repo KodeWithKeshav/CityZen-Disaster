@@ -43,8 +43,9 @@ export default function CitizenHomeScreen({ navigation }) {
 
   const shortcuts = [
     { icon: 'map-outline', label: 'Incident Map', onPress: () => navigation.navigate('ComplaintMap') },
+    { icon: 'shield-half-outline', label: 'Hazard Intel', onPress: () => navigation.navigate('MultiHazardIntel', { destinationRouteName: 'ComplaintDetail' }) },
     { icon: 'documents-outline', label: 'My Reports', onPress: () => navigation.navigate('PersonalReports') },
-    { icon: 'list-outline', label: 'Incident Feed', onPress: () => navigation.navigate('ComplaintFeed') },
+    { icon: 'list-outline', label: 'Feed', onPress: () => navigation.navigate('ComplaintFeed') },
   ];
 
   return (

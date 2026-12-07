@@ -20,6 +20,7 @@ const { estimatePotholeGeometry } = require('../../services/disaster/potholeGeom
 const { computeFloodRetentionIndex } = require('../../services/disaster/floodEnvironment/floodRetentionIndex');
 const { computeImpactSeverity } = require('../../services/disaster/floodEnvironment/floodImpactSeverity');
 const { assessCompoundEventRisk } = require('../../services/disaster/floodEnvironment/compoundEventRisk');
+const { computeMultiHazardIntelligence } = require('../../services/disaster/multiHazard/multiHazardOrchestrator');
 
 function getSupabase(req) {
   return req.app.get('supabase');
@@ -395,6 +396,39 @@ router.post('/submit', async (req, res) => {
       console.warn('⚠️ Flood environmental intelligence computation failed (continuing without it):', intelErr.message);
     }
 
+    // 11. Multi-Hazard Intelligence (Features #2 Road Cut-Set, #3 USGS Seismic
+    // ShakeMap & Aftershock Collapse, #5 NASA LHASA Landslide / Pothole Washout,
+    // #7 Compound Utility-Environment Cascades). Reuses already-fetched retention
+    // inputs and pothole geometry; best-effort, never blocks submission.
+    let multiHazardIntel = null;
+    try {
+      multiHazardIntel = await computeMultiHazardIntelligence(updatedIncident, {
+        supabase,
+        retention: environmentalIntel?.retention || null,
+        geometry: geometry.status === 'completed' ? geometry : null,
+      });
+      const { data: withMultiHazard, error: mhErr } = await supabase
+        .from('incidents')
+        .update({
+          network_isolation_intel: multiHazardIntel.networkIsolation,
+          seismic_risk_intel: multiHazardIntel.seismicRisk,
+          landslide_washout_intel: multiHazardIntel.landslideWashout,
+          compound_cascades: multiHazardIntel.compoundCascades,
+          multi_hazard_intel_computed_at: multiHazardIntel.computedAt,
+        })
+        .eq('id', incident.id)
+        .select()
+        .single();
+      if (mhErr) throw mhErr;
+      updatedIncident.network_isolation_intel = withMultiHazard.network_isolation_intel;
+      updatedIncident.seismic_risk_intel = withMultiHazard.seismic_risk_intel;
+      updatedIncident.landslide_washout_intel = withMultiHazard.landslide_washout_intel;
+      updatedIncident.compound_cascades = withMultiHazard.compound_cascades;
+      updatedIncident.multi_hazard_intel_computed_at = withMultiHazard.multi_hazard_intel_computed_at;
+    } catch (mhErr) {
+      console.warn('⚠️ Multi-hazard intelligence computation failed (continuing without it):', mhErr.message);
+    }
+
     res.status(201).json({
       success: true,
       observation,
@@ -403,6 +437,7 @@ router.post('/submit', async (req, res) => {
       verification,
       priority: { score: priorityResult.priorityScore, tier: priorityResult.priorityTier, breakdown: priorityResult.breakdown },
       environmentalIntel,
+      multiHazardIntel,
     });
   } catch (error) {
     console.error('❌ /submit error:', error.message);

@@ -135,6 +135,14 @@ export const apiClient = {
     hazardTypes: `${API_BASE_URL}/api/disaster/admin/hazard-types`,
     agencies: `${API_BASE_URL}/api/disaster/admin/agencies`,
     stats: `${API_BASE_URL}/api/disaster/admin/stats`,
+
+    watchPoints: `${API_BASE_URL}/api/disaster/flood-intel/watch-points`,
+    floodHotspots: `${API_BASE_URL}/api/disaster/flood-intel/hotspots`,
+
+    darkZones: `${API_BASE_URL}/api/disaster/intel/dark-zones`,
+    corridors: `${API_BASE_URL}/api/disaster/intel/corridors`,
+    intelSummary: `${API_BASE_URL}/api/disaster/intel/summary`,
+    analyzeIncidentIntel: (id) => `${API_BASE_URL}/api/disaster/intel/incidents/${id}/analyze`,
   },
 };
 

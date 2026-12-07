@@ -13,6 +13,7 @@ import {
   LuTreePine,
   LuZap,
   LuSchool,
+  LuConstruction,
 } from 'react-icons/lu'
 
 export const HAZARD_TYPES = [
@@ -24,6 +25,7 @@ export const HAZARD_TYPES = [
   { code: 'fallen_tree', label: 'Fallen Tree', Icon: LuTreePine, tier: 'moderate' },
   { code: 'fallen_electric_pole', label: 'Fallen Electric Pole / Line', Icon: LuZap, tier: 'severe' },
   { code: 'public_facility_damage', label: 'Damaged Public Facility', Icon: LuSchool, tier: 'moderate' },
+  { code: 'pothole', label: 'Pothole', Icon: LuConstruction, tier: 'moderate' },
 ]
 
 export const HAZARD_CODE_SET = new Set(HAZARD_TYPES.map((h) => h.code))

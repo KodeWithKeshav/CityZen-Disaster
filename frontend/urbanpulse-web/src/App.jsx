@@ -30,6 +30,7 @@ import IncidentDossier from './pages/disaster/IncidentDossier'
 import PriorityQueue from './pages/disaster/PriorityQueue'
 import Alerts from './pages/disaster/Alerts'
 import FloodIntelligence from './pages/disaster/FloodIntelligence'
+import MultiHazardIntel from './pages/disaster/MultiHazardIntel'
 import ResponseTeams from './pages/disaster/ResponseTeams'
 import CitizenManagement from './pages/admin/CitizenManagement'
 import CitizenDetails from './pages/admin/CitizenDetails'
@@ -109,6 +110,7 @@ export default function App() {
           <Route path="disaster/priority" element={<PriorityQueue />} />
           <Route path="disaster/alerts" element={<Alerts />} />
           <Route path="disaster/flood-intel" element={<FloodIntelligence />} />
+          <Route path="disaster/intelligence" element={<MultiHazardIntel />} />
           <Route path="disaster/response-teams" element={<ResponseTeams />} />
           <Route path="citizens" element={<CitizenManagement />} />
           <Route path="citizens/:id" element={<CitizenDetails />} />

@@ -8,6 +8,7 @@ import { makeApiCall, apiClient } from '../../../config/supabase';
 import { getHazardLabel } from '../../utils/hazardTypes';
 import { getPriorityTierStyle, getIncidentStatusStyle, formatScore, DIMENSION_LABELS } from '../../utils/disasterPriorityUtils';
 import EvidenceStateBadge from '../../components/disaster/EvidenceStateBadge';
+import MultiHazardIntelCard from '../../components/disaster/MultiHazardIntelCard';
 
 const BLUE = '#0071E3';
 
@@ -22,6 +23,7 @@ export default function ObservationDetailScreen({ navigation, route }) {
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(true);
   const [confirming, setConfirming] = useState(null);
+  const [analyzingIntel, setAnalyzingIntel] = useState(false);
   const [userType, setUserType] = useState(null);
 
   const load = useCallback(async () => {
@@ -65,6 +67,23 @@ export default function ObservationDetailScreen({ navigation, route }) {
       if (res?.success) { Alert.alert('Marked human-reviewed'); load(); }
     } catch {
       Alert.alert('Error', 'Could not mark as reviewed.');
+    }
+  };
+
+  const handleAnalyzeIntel = async () => {
+    setAnalyzingIntel(true);
+    try {
+      const res = await makeApiCall(apiClient.disaster.analyzeIncidentIntel(id), { method: 'POST' });
+      if (res?.success) {
+        Alert.alert('Refreshed', 'Multi-hazard intelligence updated.');
+        load();
+      } else {
+        Alert.alert('Error', res?.message || 'Could not analyze incident.');
+      }
+    } catch {
+      Alert.alert('Error', 'Could not analyze incident.');
+    } finally {
+      setAnalyzingIntel(false);
     }
   };
 
@@ -119,6 +138,13 @@ export default function ObservationDetailScreen({ navigation, route }) {
           </View>
         </View>
       )}
+
+      <MultiHazardIntelCard
+        incident={incident}
+        canReview={canReview}
+        onAnalyze={canReview ? handleAnalyzeIntel : null}
+        analyzing={analyzingIntel}
+      />
 
       <View style={styles.section}>
         <Text style={styles.sectionTitle}>Reports</Text>

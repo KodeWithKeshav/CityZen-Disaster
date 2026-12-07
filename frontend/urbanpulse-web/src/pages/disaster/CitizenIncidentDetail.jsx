@@ -7,6 +7,7 @@ import { makeApiCall, apiClient, authStorage } from '../../services/api'
 import { getHazardMeta } from '../../utils/hazardTypes'
 import { getPriorityTierStyle, getIncidentStatusStyle } from '../../utils/disasterPriorityUtils'
 import EvidenceStateBadge from '../../components/disaster/EvidenceStateBadge'
+import MultiHazardIntelCard from '../../components/disaster/MultiHazardIntelCard'
 
 const BLUE = '#0071e3'
 
@@ -89,6 +90,8 @@ export default function CitizenIncidentDetail() {
               <span className={`text-[11px] font-bold uppercase px-2 py-1 border ${status.badgeClass}`}>{status.label}</span>
             </div>
           </div>
+
+          <MultiHazardIntelCard incident={incident} variant="citizen" />
 
           <h2 className="text-[18px] font-semibold text-[#1d1d1f] mb-3">Reports</h2>
           <div className="space-y-3">

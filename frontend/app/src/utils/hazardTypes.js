@@ -10,6 +10,7 @@ export const HAZARD_TYPES = [
   { code: 'fallen_tree', label: 'Fallen Tree', icon: 'leaf' },
   { code: 'fallen_electric_pole', label: 'Fallen Electric Pole / Line', icon: 'flash' },
   { code: 'public_facility_damage', label: 'Damaged Public Facility', icon: 'school' },
+  { code: 'pothole', label: 'Pothole', icon: 'construct' },
 ];
 
 export function getHazardMeta(code) {

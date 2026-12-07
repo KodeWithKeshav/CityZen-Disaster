@@ -55,6 +55,7 @@ import ObservationDetailScreen from './src/screens/disaster/ObservationDetailScr
 import SituationRoomDashboardScreen from './src/screens/disaster/SituationRoomDashboardScreen';
 import PriorityQueueScreen from './src/screens/disaster/PriorityQueueScreen';
 import AlertsScreen from './src/screens/disaster/AlertsScreen';
+import MultiHazardIntelScreen from './src/screens/disaster/MultiHazardIntelScreen';
 
 const Stack = createStackNavigator();
 
@@ -133,6 +134,7 @@ export default function App() {
         <Stack.Screen name="Settings" component={SettingsScreen} />
         <Stack.Screen name="ObservationDetail" component={ObservationDetailScreen} />
         <Stack.Screen name="DisasterAlerts" component={AlertsScreen} />
+        <Stack.Screen name="MultiHazardIntel" component={MultiHazardIntelScreen} />
 
         {/* Admin Screens -- Post-Disaster Damage Intelligence redesign */}
         <Stack.Screen name="AdminDashboard" component={SituationRoomDashboardScreen} />

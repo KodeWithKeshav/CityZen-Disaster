@@ -143,6 +143,11 @@ export const apiClient = {
     deleteWatchPoint: (id) => `${API_BASE_URL}/api/disaster/flood-intel/watch-points/${id}`,
     floodHotspots: `${API_BASE_URL}/api/disaster/flood-intel/hotspots`,
     floodValidation: `${API_BASE_URL}/api/disaster/flood-intel/validation`,
+
+    darkZones: `${API_BASE_URL}/api/disaster/intel/dark-zones`,
+    corridors: `${API_BASE_URL}/api/disaster/intel/corridors`,
+    intelSummary: `${API_BASE_URL}/api/disaster/intel/summary`,
+    analyzeIncidentIntel: (id) => `${API_BASE_URL}/api/disaster/intel/incidents/${id}/analyze`,
   },
 };
 

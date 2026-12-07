@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
 import toast from 'react-hot-toast'
-import { HiMap, HiExclamationCircle, HiBell, HiOfficeBuilding, HiArrowRight } from 'react-icons/hi'
+import { HiMap, HiExclamationCircle, HiBell, HiOfficeBuilding, HiArrowRight, HiShieldExclamation } from 'react-icons/hi'
 import { makeApiCall, apiClient } from '../../services/api'
 import AlertBanner from '../../components/disaster/AlertBanner'
 import { getPriorityTierStyle } from '../../utils/disasterPriorityUtils'
@@ -10,6 +10,7 @@ import { getHazardLabel } from '../../utils/hazardTypes'
 export default function SituationRoomDashboard() {
   const [stats, setStats] = useState(null)
   const [recentIncidents, setRecentIncidents] = useState([])
+  const [intelSummary, setIntelSummary] = useState(null)
   const [loading, setLoading] = useState(true)
   const navigate = useNavigate()
 
@@ -18,12 +19,14 @@ export default function SituationRoomDashboard() {
     Promise.all([
       makeApiCall(apiClient.disaster.stats),
       makeApiCall(`${apiClient.disaster.incidents}?limit=6`),
+      makeApiCall(apiClient.disaster.intelSummary).catch(() => null),
     ])
-      .then(([statsRes, incidentsRes]) => {
+      .then(([statsRes, incidentsRes, intelRes]) => {
         if (cancelled) return
         if (statsRes?.success) setStats(statsRes)
         else toast.error(statsRes?.message || 'Failed to load dashboard stats')
         if (incidentsRes?.success) setRecentIncidents(incidentsRes.incidents || [])
+        if (intelRes?.success) setIntelSummary(intelRes)
       })
       .catch(() => { if (!cancelled) toast.error('Failed to load Situation Room data') })
       .finally(() => { if (!cancelled) setLoading(false) })
@@ -53,11 +56,51 @@ export default function SituationRoomDashboard() {
               <StatCard label="Pending Human Review" value={stats?.pendingHumanReviewCount ?? '—'} onClick={() => navigate('/admin/disaster/priority')} Icon={HiOfficeBuilding} />
             </div>
 
-            <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 mb-6">
-              <QuickLink to="/admin/disaster/map" label="Incident Map" desc="Geospatial view of consolidated incidents" Icon={HiMap} navigate={navigate} />
+            <div className="grid grid-cols-1 lg:grid-cols-4 gap-4 mb-6">
+              <QuickLink to="/admin/disaster/map" label="Incident Map" desc="Geospatial view & dark-zone overlay" Icon={HiMap} navigate={navigate} />
               <QuickLink to="/admin/disaster/priority" label="Priority Queue" desc="Ranked by the 6-dimension engine" Icon={HiExclamationCircle} navigate={navigate} />
+              <QuickLink to="/admin/disaster/intelligence" label="Multi-Hazard Intel" desc={`${intelSummary?.counts?.activeCascades ?? 0} cascades · ${intelSummary?.counts?.darkZones ?? 0} dark zones`} Icon={HiShieldExclamation} navigate={navigate} />
               <QuickLink to="/admin/disaster/alerts" label="Disaster Alerts" desc="Weather, seismic & GDACS feed" Icon={HiBell} navigate={navigate} />
             </div>
+
+            {intelSummary?.counts && (
+              <div className="border border-neutral-300 bg-white p-4 mb-6">
+                <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+                  <span className="font-serif font-bold text-xs uppercase text-neutral-900 flex items-center gap-1.5">
+                    <HiShieldExclamation className="w-4 h-4 text-rose-800" /> Live Multi-Hazard Risk Signals
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => navigate('/admin/disaster/intelligence')}
+                    className="font-mono text-[11px] text-neutral-600 hover:text-black flex items-center gap-1"
+                  >
+                    Open Intelligence Hub <HiArrowRight className="w-3 h-3" />
+                  </button>
+                </div>
+                <div className="grid grid-cols-2 sm:grid-cols-5 gap-2.5 font-mono text-xs">
+                  <div className="border border-neutral-200 p-2.5">
+                    <div className="text-[10px] uppercase text-neutral-400">Dark Zones</div>
+                    <div className="font-bold text-base">{intelSummary.counts.darkZones}</div>
+                  </div>
+                  <div className="border border-neutral-200 p-2.5">
+                    <div className="text-[10px] uppercase text-neutral-400">Cut-Set Corridors</div>
+                    <div className="font-bold text-base">{intelSummary.counts.cutSetCorridors}</div>
+                  </div>
+                  <div className="border border-neutral-200 p-2.5">
+                    <div className="text-[10px] uppercase text-neutral-400">Active Cascades</div>
+                    <div className="font-bold text-base">{intelSummary.counts.activeCascades}</div>
+                  </div>
+                  <div className="border border-neutral-200 p-2.5">
+                    <div className="text-[10px] uppercase text-neutral-400">Seismic Collapse</div>
+                    <div className="font-bold text-base">{intelSummary.counts.seismicWarnings}</div>
+                  </div>
+                  <div className="border border-neutral-200 p-2.5">
+                    <div className="text-[10px] uppercase text-neutral-400">Slope / Washout</div>
+                    <div className="font-bold text-base">{intelSummary.counts.landslideWashoutAlerts}</div>
+                  </div>
+                </div>
+              </div>
+            )}
 
             <div className="border border-neutral-300 bg-white">
               <div className="p-4 sm:p-6 border-b border-neutral-200 flex items-center justify-between">

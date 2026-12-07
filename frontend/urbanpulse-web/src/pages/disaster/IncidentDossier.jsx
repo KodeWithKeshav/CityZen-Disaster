@@ -7,6 +7,7 @@ import { getPriorityTierStyle, formatScore, getIncidentStatusStyle } from '../..
 import { getHazardLabel } from '../../utils/hazardTypes'
 import PriorityBreakdownPanel from '../../components/disaster/PriorityBreakdownPanel'
 import FloodRetentionCard from '../../components/disaster/FloodRetentionCard'
+import MultiHazardIntelCard from '../../components/disaster/MultiHazardIntelCard'
 import EvidenceStateBadge from '../../components/disaster/EvidenceStateBadge'
 import ExplainAiModal from '../../components/ExplainAiModal'
 
@@ -18,6 +19,7 @@ export default function IncidentDossier() {
   const [data, setData] = useState(null)
   const [loading, setLoading] = useState(true)
   const [recomputing, setRecomputing] = useState(false)
+  const [analyzingIntel, setAnalyzingIntel] = useState(false)
   const [agencies, setAgencies] = useState([])
   const [explainModal, setExplainModal] = useState({ isOpen: false, imageUrl: null, title: '', category: undefined })
   const user = authStorage.getUser()
@@ -56,6 +58,21 @@ export default function IncidentDossier() {
       toast.error('Recompute failed')
     } finally {
       setRecomputing(false)
+    }
+  }
+
+  const handleAnalyzeIntel = async () => {
+    setAnalyzingIntel(true)
+    try {
+      const res = await makeApiCall(apiClient.disaster.analyzeIncidentIntel(id), { method: 'POST' })
+      if (res?.success) {
+        toast.success('Multi-hazard intelligence refreshed')
+        load()
+      } else toast.error(res?.message || 'Intelligence analysis failed')
+    } catch {
+      toast.error('Intelligence analysis failed')
+    } finally {
+      setAnalyzingIntel(false)
     }
   }
 
@@ -160,6 +177,12 @@ export default function IncidentDossier() {
       <PriorityBreakdownPanel breakdown={incident.priority_breakdown} />
 
       <FloodRetentionCard incident={incident} />
+
+      <MultiHazardIntelCard
+        incident={incident}
+        onAnalyze={canReview ? handleAnalyzeIntel : null}
+        analyzing={analyzingIntel}
+      />
 
       <div className="border border-neutral-300 bg-white">
         <div className="p-4 sm:p-6 border-b border-neutral-200">

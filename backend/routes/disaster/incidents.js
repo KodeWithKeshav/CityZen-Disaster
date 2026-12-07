@@ -11,6 +11,7 @@ const router = express.Router();
 const { authorizeUserType } = require('../../middleware/auth');
 const { computePriority } = require('../../services/disaster/priorityEngine');
 const { isWithinExpectedBand } = require('../../services/disaster/floodEnvironment/floodRetentionConfig');
+const { computeMultiHazardIntelligence } = require('../../services/disaster/multiHazard/multiHazardOrchestrator');
 
 function getSupabase(req) {
   return req.app.get('supabase');
@@ -206,20 +207,49 @@ router.post('/:id/recompute', authorizeUserType(['admin', 'responder']), async (
       .eq('incident_id', id)
       .order('measured_at', { ascending: true });
 
-    const priorityResult = await computePriority(incident, latestObservation, evidenceLog || []);
+    // Refresh multi-hazard intelligence first so computePriority can use the
+    // latest routed OSM road-network isolation score when available.
+    let multiHazard = null;
+    try {
+      multiHazard = await computeMultiHazardIntelligence(incident, {
+        supabase,
+        geometry: latestObservation?.verification_result?.geometry || null,
+      });
+    } catch (mhErr) {
+      console.warn('⚠️ Multi-hazard recompute failed (continuing with existing):', mhErr.message);
+    }
+
+    const incidentForPriority = multiHazard
+      ? { ...incident, network_isolation_intel: multiHazard.networkIsolation }
+      : incident;
+    const priorityResult = await computePriority(incidentForPriority, latestObservation, evidenceLog || []);
+
+    const updatePayload = {
+      priority_score: priorityResult.priorityScore,
+      priority_tier: priorityResult.priorityTier,
+      priority_breakdown: priorityResult.breakdown,
+      accessibility_isolation_score: priorityResult.breakdown.dimensions.accessibilityIsolation.available
+        ? priorityResult.breakdown.dimensions.accessibilityIsolation.value
+        : null,
+      accessibility_basis: priorityResult.breakdown.dimensions.accessibilityIsolation.basis,
+    };
+    if (multiHazard) {
+      updatePayload.network_isolation_intel = multiHazard.networkIsolation;
+      updatePayload.seismic_risk_intel = multiHazard.seismicRisk;
+      updatePayload.landslide_washout_intel = multiHazard.landslideWashout;
+      updatePayload.compound_cascades = multiHazard.compoundCascades;
+      updatePayload.multi_hazard_intel_computed_at = multiHazard.computedAt;
+    }
+
     const { data: updated, error: updateErr } = await supabase
       .from('incidents')
-      .update({
-        priority_score: priorityResult.priorityScore,
-        priority_tier: priorityResult.priorityTier,
-        priority_breakdown: priorityResult.breakdown,
-      })
+      .update(updatePayload)
       .eq('id', id)
       .select()
       .single();
     if (updateErr) throw updateErr;
 
-    res.json({ success: true, incident: updated, priority: priorityResult });
+    res.json({ success: true, incident: updated, priority: priorityResult, multiHazard });
   } catch (error) {
     console.error('❌ POST /incidents/:id/recompute error:', error.message);
     res.status(500).json({ success: false, message: 'Failed to recompute priority', error: error.message });

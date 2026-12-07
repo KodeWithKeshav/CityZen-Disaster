@@ -7,7 +7,7 @@ import LanguageSwitcher from '../components/LanguageSwitcher'
 import {
   HiViewGrid, HiExclamationCircle, HiMap,
   HiUsers, HiCog, HiLogout, HiSearch, HiOfficeBuilding,
-  HiBell, HiQuestionMarkCircle, HiMenu, HiX, HiOutlineCloud
+  HiBell, HiQuestionMarkCircle, HiMenu, HiX, HiOutlineCloud, HiShieldExclamation
 } from 'react-icons/hi'
 
 export default function AdminLayout() {
@@ -24,6 +24,7 @@ export default function AdminLayout() {
     { to: '/admin/disaster/map', label: 'Incident Map', icon: HiMap },
     { to: '/admin/disaster/alerts', label: 'Alerts', icon: HiBell },
     { to: '/admin/disaster/flood-intel', label: 'Flood Intelligence', icon: HiOutlineCloud },
+    { to: '/admin/disaster/intelligence', label: 'Multi-Hazard Intel', icon: HiShieldExclamation },
     { to: '/admin/citizens', label: t('nav.admin.citizens'), icon: HiUsers },
     { to: '/admin/disaster/response-teams', label: 'Response Teams', icon: HiOfficeBuilding },
   ]

@@ -117,6 +117,7 @@ app.use('/api/disaster/incidents', require('./routes/disaster/incidents'));
 app.use('/api/disaster/alerts', require('./routes/disaster/alerts'));
 app.use('/api/disaster/admin', authorizeUserType(['admin']), require('./routes/disaster/admin'));
 app.use('/api/disaster/flood-intel', require('./routes/disaster/floodIntelligence'));
+app.use('/api/disaster/intel', require('./routes/disaster/multiHazard'));
 
 // The civic-complaint route files below are intentionally left UNMOUNTED
 // (not deleted -- see the redesign plan): routes/complaints.js,

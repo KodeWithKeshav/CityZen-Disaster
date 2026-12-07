@@ -114,6 +114,28 @@ export default function ReportObservation() {
             <div className="flex justify-center mb-5">
               <EvidenceStateBadge state={result.observation?.evidence_state} size="lg" />
             </div>
+            {(result.multiHazardIntel?.compoundCascades?.cascades?.length > 0 ||
+              result.multiHazardIntel?.landslideWashout?.responderSafetyWarning ||
+              result.multiHazardIntel?.seismicRisk?.secondaryCollapseRisk) && (
+              <div className="text-left rounded-[14px] border border-rose-200 bg-rose-50 p-3.5 mb-5 space-y-1.5">
+                <div className="text-[11px] font-bold uppercase tracking-wider text-rose-900">Immediate Safety Advisory</div>
+                {(result.multiHazardIntel?.compoundCascades?.cascades || []).slice(0, 2).map((c, idx) => (
+                  <p key={idx} className="text-[12.5px] text-rose-950 leading-snug">
+                    <strong>{c.title}:</strong> {c.basis}
+                  </p>
+                ))}
+                {result.multiHazardIntel?.seismicRisk?.secondaryCollapseRisk && (
+                  <p className="text-[12.5px] text-rose-950 leading-snug">
+                    <strong>Aftershock Collapse Warning:</strong> {result.multiHazardIntel.seismicRisk.basis}
+                  </p>
+                )}
+                {result.multiHazardIntel?.landslideWashout?.responderSafetyWarning && (
+                  <p className="text-[12.5px] text-rose-950 leading-snug">
+                    <strong>{result.multiHazardIntel.landslideWashout.mode === 'pavement_washout' ? 'Pavement Washout:' : 'Slope Instability:'}</strong> {result.multiHazardIntel.landslideWashout.advisory}
+                  </p>
+                )}
+              </div>
+            )}
             <button
               type="button"
               onClick={() => navigate('/citizen/dashboard')}

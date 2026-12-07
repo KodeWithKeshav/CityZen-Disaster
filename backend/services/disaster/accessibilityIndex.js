@@ -49,6 +49,19 @@ async function computeAccessibilityIsolation(incident) {
       basis: `access-loss index not applicable to hazard type "${hazardTypeCode}" (only road/bridge-blocking hazards)`,
     };
   }
+
+  // Prefer real OSM road-network detour/cut-set analysis (Feature #2,
+  // services/disaster/multiHazard/roadNetworkIsolation.js) when already
+  // computed on this incident, falling back cleanly to the proxy heuristic.
+  const netIntel = incident?.network_isolation_intel;
+  if (netIntel?.available && Number.isFinite(Number(netIntel.networkIsolationScore))) {
+    return {
+      value: Math.max(0, Math.min(1, Number(netIntel.networkIsolationScore))),
+      available: true,
+      basis: netIntel.basis || `routed OSM network isolation (${netIntel.source || 'OSRM/ORS'})`,
+    };
+  }
+
   const lat = Number(incident?.centroid_latitude);
   const lon = Number(incident?.centroid_longitude);
   if (!Number.isFinite(lat) || !Number.isFinite(lon)) {
